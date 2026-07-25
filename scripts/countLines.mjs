@@ -31,8 +31,8 @@ const FILE_NAME_IGNORE = new Set([
     "bash.exe.stackdump",
     "hxw.sh",
     "pids.json",
-    "synthos_config.json",
-    "synthos_config_override.json"
+    "QQLore_config.json",
+    "QQLore_config_override.json"
 ]);
 
 /**

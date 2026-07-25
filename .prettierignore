@@ -35,7 +35,7 @@ pnpm-debug.log*
 # TypeScript build info
 *.tsbuildinfo 
 
-synthos_config.json
+QQLore_config.json
 
 logs
 

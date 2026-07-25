@@ -2,15 +2,15 @@
 
 const net = require("net");
 
-const DEFAULT_MONGODB_URL = "mongodb://localhost:27017/synthos";
+const DEFAULT_MONGODB_URL = "mongodb://localhost:27017/QQLore";
 const DEFAULT_MONGODB_PORT = 27017;
 const DEFAULT_TIMEOUT_MS = 5000;
 
 function resolveMongoUrl() {
-    if (process.env.SYNTHOS_MONGODB_URL) {
+    if (process.env.QQLore_MONGODB_URL) {
         return {
-            source: "SYNTHOS_MONGODB_URL",
-            url: process.env.SYNTHOS_MONGODB_URL
+            source: "QQLore_MONGODB_URL",
+            url: process.env.QQLore_MONGODB_URL
         };
     }
 
@@ -133,7 +133,7 @@ async function checkMongoReady() {
         console.error("[MongoDB 检查] MongoDB 不可达，启动已中止。");
         console.error(`[MongoDB 检查] 检查来源：${resolved.source}`);
         console.error(`[MongoDB 检查] 检查目标：${endpoint.host}:${endpoint.port}`);
-        console.error("[MongoDB 检查] 请先启动 MongoDB，或设置 SYNTHOS_MONGODB_URL / MONGODB_URL 指向可用实例。");
+        console.error("[MongoDB 检查] 请先启动 MongoDB，或设置 QQLore_MONGODB_URL / MONGODB_URL 指向可用实例。");
         console.error(`[MongoDB 检查] 原始错误：${detail}`);
         throw error;
     }

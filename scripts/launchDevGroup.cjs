@@ -89,7 +89,7 @@ function buildConcurrentlyArgs(group) {
                 "pnpm --filter data-provider dev",
                 "pnpm --filter webui-backend dev",
                 "node scripts/buildAndPreview.cjs",
-                "node scripts/runWithEnv.cjs SYNTHOS_PUBLIC_TUNNEL_TARGET_PORT=3012 -- node scripts/startPublicTunnel.cjs",
+                "node scripts/runWithEnv.cjs QQLore_PUBLIC_TUNNEL_TARGET_PORT=3012 -- node scripts/startPublicTunnel.cjs",
                 "pnpm --filter orchestrator dev"
             ]
         };

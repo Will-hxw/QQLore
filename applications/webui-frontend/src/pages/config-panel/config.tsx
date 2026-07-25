@@ -669,7 +669,7 @@ export default function ConfigPage() {
                 <div className="flex flex-col items-center justify-center gap-4">
                     <h1 className={title()}>配置面板</h1>
                     <p className="text-default-600 max-w-2xl text-center">
-                        可视化编辑系统基础配置（Base Config），所有更改将保存到基础配置文件 synthos_config.json。 若存在 override 配置文件，运行时其同名字段仍会覆盖此处的设置。
+                        可视化编辑系统基础配置（Base Config），所有更改将保存到基础配置文件 QQLore_config.json。 若存在 override 配置文件，运行时其同名字段仍会覆盖此处的设置。
                     </p>
                 </div>
 

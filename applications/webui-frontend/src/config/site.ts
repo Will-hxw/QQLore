@@ -1,7 +1,7 @@
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
-    name: "Synthos WebUI",
+    name: "QQLore WebUI",
     description: "QQ聊天记录全链路总结功能",
     navItems: [
         {

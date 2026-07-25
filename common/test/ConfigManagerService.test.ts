@@ -21,7 +21,7 @@ const { mockReadFile, mockWriteFile, mockAccess, mockFindFileUpwards, mockLogger
         mockReadFile: vi.fn().mockResolvedValue("{}"),
         mockWriteFile: vi.fn().mockResolvedValue(undefined),
         mockAccess: vi.fn().mockRejectedValue(new Error("File not found")),
-        mockFindFileUpwards: vi.fn().mockResolvedValue("/default/path/synthos_config.json"),
+        mockFindFileUpwards: vi.fn().mockResolvedValue("/default/path/QQLore_config.json"),
         mockLogger: loggerInstance
     };
 });
@@ -269,7 +269,7 @@ const mockOverrideConfig = {
  * 获取预期的 override 路径
  */
 function getExpectedOverridePath(configPath: string): string {
-    return join(dirname(configPath), "synthos_config_override.json");
+    return join(dirname(configPath), "QQLore_config_override.json");
 }
 
 // ==================== 测试用例 ====================
@@ -277,13 +277,13 @@ function getExpectedOverridePath(configPath: string): string {
 describe("ConfigManagerService", () => {
     let service: InstanceType<typeof ConfigManagerService>;
     const originalEnv = process.env;
-    const testConfigPath = join("/path", "to", "synthos_config.json");
+    const testConfigPath = join("/path", "to", "QQLore_config.json");
 
     beforeEach(() => {
         vi.clearAllMocks();
         // 重置环境变量
         process.env = { ...originalEnv };
-        delete process.env.SYNTHOS_CONFIG_PATH;
+        delete process.env.QQLore_CONFIG_PATH;
         // 重置为默认值
         mockReadFile.mockResolvedValue(JSON.stringify(mockMainConfig));
         mockAccess.mockRejectedValue(new Error("File not found"));
@@ -295,10 +295,10 @@ describe("ConfigManagerService", () => {
     });
 
     describe("构造函数", () => {
-        it("使用环境变量 SYNTHOS_CONFIG_PATH 时应直接使用该路径", async () => {
-            const customPath = join("/custom", "path", "synthos_config.json");
+        it("使用环境变量 QQLore_CONFIG_PATH 时应直接使用该路径", async () => {
+            const customPath = join("/custom", "path", "QQLore_config.json");
 
-            process.env.SYNTHOS_CONFIG_PATH = customPath;
+            process.env.QQLore_CONFIG_PATH = customPath;
 
             service = new ConfigManagerService();
             await service.getCurrentConfig();
@@ -309,23 +309,23 @@ describe("ConfigManagerService", () => {
         });
 
         it("未设置环境变量时应使用 findFileUpwards 查找配置文件", async () => {
-            const foundPath = join("/found", "path", "synthos_config.json");
+            const foundPath = join("/found", "path", "QQLore_config.json");
 
             mockFindFileUpwards.mockResolvedValue(foundPath);
 
             service = new ConfigManagerService();
             await service.getCurrentConfig();
 
-            expect(mockFindFileUpwards).toHaveBeenCalledWith("synthos_config.json");
+            expect(mockFindFileUpwards).toHaveBeenCalledWith("QQLore_config.json");
             expect(mockReadFile).toHaveBeenCalledWith(foundPath, "utf8");
         });
     });
 
     describe("getConfigPath", () => {
         it("应返回配置文件路径", async () => {
-            const customPath = join("/custom", "path", "synthos_config.json");
+            const customPath = join("/custom", "path", "QQLore_config.json");
 
-            process.env.SYNTHOS_CONFIG_PATH = customPath;
+            process.env.QQLore_CONFIG_PATH = customPath;
 
             service = new ConfigManagerService();
             const path = await service.getConfigPath();
@@ -334,7 +334,7 @@ describe("ConfigManagerService", () => {
         });
 
         it("使用 findFileUpwards 时应返回找到的路径", async () => {
-            const foundPath = join("/found", "path", "synthos_config.json");
+            const foundPath = join("/found", "path", "QQLore_config.json");
 
             mockFindFileUpwards.mockResolvedValue(foundPath);
 
@@ -356,10 +356,10 @@ describe("ConfigManagerService", () => {
 
     describe("getOverridePath", () => {
         it("应返回 override 配置文件路径", async () => {
-            const customPath = join("/custom", "path", "synthos_config.json");
+            const customPath = join("/custom", "path", "QQLore_config.json");
             const expectedOverridePath = getExpectedOverridePath(customPath);
 
-            process.env.SYNTHOS_CONFIG_PATH = customPath;
+            process.env.QQLore_CONFIG_PATH = customPath;
 
             service = new ConfigManagerService();
             const path = await service.getOverridePath();
@@ -386,7 +386,7 @@ describe("ConfigManagerService", () => {
         });
 
         it("当只有主配置文件时应返回主配置内容", async () => {
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             service = new ConfigManagerService();
 
             const config = await service.getCurrentConfig();
@@ -399,7 +399,7 @@ describe("ConfigManagerService", () => {
         it("当存在 override 配置文件时应合并配置", async () => {
             const expectedOverridePath = getExpectedOverridePath(testConfigPath);
 
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
 
             mockAccess.mockResolvedValue(undefined); // override 存在
             mockReadFile
@@ -432,7 +432,7 @@ describe("ConfigManagerService", () => {
                 }
             };
 
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             mockReadFile.mockResolvedValue(JSON.stringify(legacyConfig));
 
             service = new ConfigManagerService();
@@ -456,7 +456,7 @@ describe("ConfigManagerService", () => {
                 }
             };
 
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             mockReadFile.mockResolvedValue(JSON.stringify(legacyConfig));
 
             service = new ConfigManagerService();
@@ -476,7 +476,7 @@ describe("ConfigManagerService", () => {
                 }
             };
 
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             mockReadFile.mockResolvedValue(JSON.stringify(legacyConfig));
 
             service = new ConfigManagerService();
@@ -496,7 +496,7 @@ describe("ConfigManagerService", () => {
 
             void imageUnderstanding;
 
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             mockReadFile.mockResolvedValue(JSON.stringify(legacyConfig));
 
             service = new ConfigManagerService();
@@ -524,7 +524,7 @@ describe("ConfigManagerService", () => {
 
             void audioTranscription;
 
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             mockReadFile.mockResolvedValue(JSON.stringify(legacyConfig));
 
             service = new ConfigManagerService();
@@ -556,7 +556,7 @@ describe("ConfigManagerService", () => {
 
             void defaultModelNames;
 
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             mockReadFile.mockResolvedValue(JSON.stringify(legacyConfig));
 
             service = new ConfigManagerService();
@@ -578,7 +578,7 @@ describe("ConfigManagerService", () => {
 
             void defaultModelNames;
 
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             mockReadFile.mockResolvedValue(JSON.stringify(legacyConfig));
 
             service = new ConfigManagerService();
@@ -590,7 +590,7 @@ describe("ConfigManagerService", () => {
 
         it("应将相对路径解析为相对于配置文件所在目录的绝对路径", async () => {
             const configRoot = join(process.cwd(), "runtime-config");
-            const configPath = join(configRoot, "synthos_config.json");
+            const configPath = join(configRoot, "QQLore_config.json");
             const relativeConfig = {
                 ...mockMainConfig,
                 dataProviders: {
@@ -632,7 +632,7 @@ describe("ConfigManagerService", () => {
                 }
             };
 
-            process.env.SYNTHOS_CONFIG_PATH = configPath;
+            process.env.QQLore_CONFIG_PATH = configPath;
             mockReadFile.mockResolvedValue(JSON.stringify(relativeConfig));
 
             service = new ConfigManagerService();
@@ -656,7 +656,7 @@ describe("ConfigManagerService", () => {
         });
 
         it("获取原始合并配置时应保留相对路径", async () => {
-            const configPath = join(process.cwd(), "runtime-config", "synthos_config.json");
+            const configPath = join(process.cwd(), "runtime-config", "QQLore_config.json");
             const relativeConfig = {
                 ...mockMainConfig,
                 commonDatabase: {
@@ -672,7 +672,7 @@ describe("ConfigManagerService", () => {
                 }
             };
 
-            process.env.SYNTHOS_CONFIG_PATH = configPath;
+            process.env.QQLore_CONFIG_PATH = configPath;
             mockReadFile.mockResolvedValue(JSON.stringify(relativeConfig));
 
             service = new ConfigManagerService();
@@ -686,7 +686,7 @@ describe("ConfigManagerService", () => {
 
     describe("getBaseConfig", () => {
         it("应返回原始主配置", async () => {
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
 
             service = new ConfigManagerService();
             const config = await service.getBaseConfig();
@@ -705,7 +705,7 @@ describe("ConfigManagerService", () => {
         });
 
         it("当读取配置文件失败时应返回 null", async () => {
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             mockReadFile.mockRejectedValue(new Error("Read failed"));
 
             service = new ConfigManagerService();
@@ -719,7 +719,7 @@ describe("ConfigManagerService", () => {
         it("应返回 override 配置", async () => {
             const expectedOverridePath = getExpectedOverridePath(testConfigPath);
 
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             mockReadFile.mockResolvedValue(JSON.stringify(mockOverrideConfig));
 
             service = new ConfigManagerService();
@@ -739,7 +739,7 @@ describe("ConfigManagerService", () => {
         });
 
         it("当读取 override 配置文件失败时应返回 null", async () => {
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             mockReadFile.mockRejectedValue(new Error("Read failed"));
 
             service = new ConfigManagerService();
@@ -753,7 +753,7 @@ describe("ConfigManagerService", () => {
         it("应保存 override 配置", async () => {
             const expectedOverridePath = getExpectedOverridePath(testConfigPath);
 
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
 
             service = new ConfigManagerService();
             await service.saveOverrideConfig(mockOverrideConfig);
@@ -776,7 +776,7 @@ describe("ConfigManagerService", () => {
         });
 
         it("当配置验证失败时应抛出错误", async () => {
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             const invalidConfig = {
                 dataProviders: {
                     QQ: {
@@ -1044,7 +1044,7 @@ describe("ConfigManagerService", () => {
 
     describe("deepMerge（通过 getCurrentConfig 间接测试）", () => {
         it("override 中不存在的 key 不应覆盖主配置", async () => {
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
             // JSON.stringify 会移除 undefined 值，所以这个测试实际上测试的是 key 不存在的情况
             const overridePartial = {
                 logger: {
@@ -1068,7 +1068,7 @@ describe("ConfigManagerService", () => {
         });
 
         it("数组类型应被完整替换而非合并", async () => {
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
 
             const overrideWithArray = {
                 ai: {
@@ -1093,7 +1093,7 @@ describe("ConfigManagerService", () => {
         });
 
         it("深层嵌套对象应正确合并", async () => {
-            process.env.SYNTHOS_CONFIG_PATH = testConfigPath;
+            process.env.QQLore_CONFIG_PATH = testConfigPath;
 
             const deepOverride = {
                 dataProviders: {

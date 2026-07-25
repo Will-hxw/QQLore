@@ -106,7 +106,7 @@ describe("ProvideDataTaskHandler", () => {
                 }
             },
             webUI_Backend: {
-                kvStoreBasePath: "D:\\tmp\\synthos-kv"
+                kvStoreBasePath: "D:\\tmp\\QQLore-kv"
             }
         });
         mockImDbAccessService.storeRawChatMessages.mockResolvedValue(undefined);
@@ -316,7 +316,7 @@ describe("ProvideDataTaskHandler", () => {
                 }
             },
             webUI_Backend: {
-                kvStoreBasePath: "D:\\tmp\\synthos-kv"
+                kvStoreBasePath: "D:\\tmp\\QQLore-kv"
             }
         });
 
@@ -348,7 +348,7 @@ describe("ProvideDataTaskHandler", () => {
                 }
             },
             webUI_Backend: {
-                kvStoreBasePath: "D:\\tmp\\synthos-kv"
+                kvStoreBasePath: "D:\\tmp\\QQLore-kv"
             }
         });
 

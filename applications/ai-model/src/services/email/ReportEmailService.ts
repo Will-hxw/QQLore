@@ -118,11 +118,11 @@ class ReportEmailService {
         if (report.type === "half-daily") {
             const period = startDate.getHours() < 12 ? "上午" : "下午";
 
-            return `[Synthos 半日报] ${dateStr} ${period}`;
+            return `[QQLore 半日报] ${dateStr} ${period}`;
         } else if (report.type === "weekly") {
-            return `[Synthos 周报] ${dateStr}`;
+            return `[QQLore 周报] ${dateStr}`;
         } else {
-            return `[Synthos 月报] ${dateStr}`;
+            return `[QQLore 月报] ${dateStr}`;
         }
     }
 
@@ -187,7 +187,7 @@ class ReportEmailService {
 </head>
 <body>
     <div class="header">
-        <h1>📰 Synthos ${reportTypeName}</h1>
+        <h1>📰 QQLore ${reportTypeName}</h1>
         <div class="period">
             ${formatDateTime(startDate)} - ${formatDateTime(endDate)}
         </div>
@@ -223,7 +223,7 @@ class ReportEmailService {
         }
     </div>
     <div class="footer">
-        <p>此邮件由 Synthos 系统自动发送，请勿直接回复</p>
+        <p>此邮件由 QQLore 系统自动发送，请勿直接回复</p>
         <p>生成时间：${new Date().toLocaleString("zh-CN")}</p>
     </div>
 </body>

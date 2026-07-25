@@ -117,7 +117,7 @@ describe("LLMInterestEvaluationAndNotificationTaskHandler", () => {
                 "123456": {}
             },
             webUI_Backend: {
-                kvStoreBasePath: "D:/tmp/synthos-kv"
+                kvStoreBasePath: "D:/tmp/QQLore-kv"
             }
         });
         mockImDbAccessService.getSessionIdsByGroupIdsAndTimeRange.mockResolvedValue([

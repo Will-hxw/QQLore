@@ -162,10 +162,10 @@ function _deepMerge(target, source) {
 }
 
 function _resolveConfigPath(rootDir) {
-    if (process.env.SYNTHOS_CONFIG_PATH) {
-        return String(process.env.SYNTHOS_CONFIG_PATH);
+    if (process.env.QQLore_CONFIG_PATH) {
+        return String(process.env.QQLore_CONFIG_PATH);
     }
-    return path.join(rootDir, "synthos_config.json");
+    return path.join(rootDir, "QQLore_config.json");
 }
 
 function _loadMergedConfig(rootDir) {
@@ -175,7 +175,7 @@ function _loadMergedConfig(rootDir) {
         throw new Error(`未找到或无法读取配置文件: ${configPath}`);
     }
 
-    const overridePath = path.join(path.dirname(configPath), "synthos_config_override.json");
+    const overridePath = path.join(path.dirname(configPath), "QQLore_config_override.json");
     const overrideConfig = _readJsonFileIfExists(overridePath) || {};
     return _deepMerge(baseConfig, overrideConfig);
 }

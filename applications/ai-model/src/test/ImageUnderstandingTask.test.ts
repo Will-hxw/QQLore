@@ -187,7 +187,7 @@ describe("ImageUnderstandingTaskHandler", () => {
     });
 
     it("存在本地缓存路径时应使用 base64 图片调用 OCR 和视觉理解", async () => {
-        const tempRoot = await mkdtemp(path.join(tmpdir(), "synthos-image-"));
+        const tempRoot = await mkdtemp(path.join(tmpdir(), "QQLore-image-"));
         const dbBasePath = path.join(tempRoot, "nt_qq", "nt_db");
         const relativeImagePath = path.join("nt_qq", "nt_data", "Pic", "2026-06", "Thumb", "abc.png");
         const absoluteImagePath = path.join(tempRoot, relativeImagePath);

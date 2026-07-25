@@ -98,7 +98,7 @@ describe("AccumulativeSplitter", () => {
 });
 
 async function createKVPath(): Promise<{ tempRoot: string; kvPath: string }> {
-    const tempRoot = await mkdtemp(join(tmpdir(), "synthos-accumulative-splitter-"));
+    const tempRoot = await mkdtemp(join(tmpdir(), "QQLore-accumulative-splitter-"));
 
     return {
         tempRoot,

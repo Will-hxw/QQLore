@@ -70,7 +70,7 @@ describe("SetupStatusService", () => {
                 "group-b": {}
             },
             webUI_Backend: {
-                kvStoreBasePath: "D:\\tmp\\synthos-kv"
+                kvStoreBasePath: "D:\\tmp\\QQLore-kv"
             },
             ai: {
                 embedding: {

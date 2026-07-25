@@ -27,13 +27,14 @@ export const Navbar = () => {
 
         return siteConfig.navMenuItems;
     }, []);
+
     return (
         <HeroUINavbar maxWidth="2xl" position="sticky">
             <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
                 <NavbarBrand className="gap-3 max-w-fit">
                     <Link className="flex justify-start items-center gap-1" color="foreground" href="/">
                         <img alt="logo" className="w-7" src="./logo.webp" />
-                        <p className="font-bold text-inherit">Synthos</p>
+                        <p className="font-bold text-inherit">QQLore</p>
                     </Link>
                 </NavbarBrand>
                 <div className="hidden lg:flex gap-4 justify-start ml-7">

@@ -4,7 +4,7 @@
         "baseUrl": ".",
         "paths": {
             "@/*": ["src/*"],
-            "@root/*": ["../../*"] // 指向 synthos 根目录
+            "@root/*": ["../../*"] // 指向 QQLore 根目录
         },
         "outDir": "./dist",
         "rootDir": "./src",

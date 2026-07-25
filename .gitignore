@@ -25,8 +25,8 @@ pnpm-debug.log*
 *.tsbuildinfo
 
 # Local runtime config and data
-synthos_config.json
-synthos_config_override.json
+QQLore_config.json
+QQLore_config_override.json
 data/
 applications/*/data/
 
@@ -34,8 +34,8 @@ applications/*/data/
 docker/volumes
 docker/data
 docker/logs
-docker/config/synthos_config.json
-docker/config/synthos_config_override.json
+docker/config/QQLore_config.json
+docker/config/QQLore_config_override.json
 
 logs/
 .claude/

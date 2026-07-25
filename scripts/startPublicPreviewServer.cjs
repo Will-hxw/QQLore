@@ -8,14 +8,14 @@ const path = require("path");
 const zlib = require("zlib");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
-const HOST = process.env.SYNTHOS_PUBLIC_PREVIEW_HOST || "127.0.0.1";
-const PORT = Number(process.env.SYNTHOS_PUBLIC_PREVIEW_PORT || "3012");
+const HOST = process.env.QQLore_PUBLIC_PREVIEW_HOST || "127.0.0.1";
+const PORT = Number(process.env.QQLore_PUBLIC_PREVIEW_PORT || "3012");
 const DIST_DIR = path.resolve(
     ROOT_DIR,
-    process.env.SYNTHOS_PUBLIC_PREVIEW_DIST_DIR || "applications/webui-frontend/dist"
+    process.env.QQLore_PUBLIC_PREVIEW_DIST_DIR || "applications/webui-frontend/dist"
 );
-const BACKEND_HOST = process.env.SYNTHOS_WEBUI_BACKEND_HOST || "127.0.0.1";
-const BACKEND_PORT = Number(process.env.SYNTHOS_WEBUI_BACKEND_PORT || "3002");
+const BACKEND_HOST = process.env.QQLore_WEBUI_BACKEND_HOST || "127.0.0.1";
+const BACKEND_PORT = Number(process.env.QQLore_WEBUI_BACKEND_PORT || "3002");
 const CURRENT_PID = process.pid;
 const PREVIEW_SCRIPT_NAME = "startPublicPreviewServer.cjs";
 const PORT_CLEANUP_TIMEOUT_MS = 8000;
@@ -450,7 +450,7 @@ server.on("upgrade", proxyUpgrade);
 
 server.on("error", error => {
     if (error?.code === "EADDRINUSE") {
-        log(`端口 ${PORT} 已被占用，静态预览服务无法启动。请释放该端口，或设置 SYNTHOS_PUBLIC_PREVIEW_PORT 使用其他端口。`);
+        log(`端口 ${PORT} 已被占用，静态预览服务无法启动。请释放该端口，或设置 QQLore_PUBLIC_PREVIEW_PORT 使用其他端口。`);
         process.exit(1);
     }
 

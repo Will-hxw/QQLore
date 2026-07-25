@@ -28,13 +28,13 @@ class ConfigManagerService {
     private configPath: Promise<string>;
 
     constructor() {
-        if (process.env.SYNTHOS_CONFIG_PATH) {
-            const envConfigPath = process.env.SYNTHOS_CONFIG_PATH;
+        if (process.env.QQLore_CONFIG_PATH) {
+            const envConfigPath = process.env.QQLore_CONFIG_PATH;
 
             this.configPath = Promise.resolve(isAbsolute(envConfigPath) ? envConfigPath : resolve(envConfigPath));
         } else {
-            // 从当前目录开始逐层向上层查找synthos_config.json文件
-            const absolutePath = findFileUpwards("synthos_config.json");
+            // 从当前目录开始逐层向上层查找QQLore_config.json文件
+            const absolutePath = findFileUpwards("QQLore_config.json");
 
             this.configPath = absolutePath;
         }
@@ -59,7 +59,7 @@ class ConfigManagerService {
 
         if (!configPath) return null;
 
-        return join(dirname(configPath), "synthos_config_override.json");
+        return join(dirname(configPath), "QQLore_config_override.json");
     }
 
     /**
@@ -88,7 +88,7 @@ class ConfigManagerService {
 
         if (!configPath) {
             throw new Error(
-                "未找到配置文件 synthos_config.json。请在项目根目录创建配置文件，或设置 SYNTHOS_CONFIG_PATH 指向有效配置文件。"
+                "未找到配置文件 QQLore_config.json。请在项目根目录创建配置文件，或设置 QQLore_CONFIG_PATH 指向有效配置文件。"
             );
         }
 
@@ -97,7 +97,7 @@ class ConfigManagerService {
         const baseConfig = JSON.parse(configContent); // 类型为 unknown
 
         // 2. 读取 override 配置（如果存在）
-        const overridePath = join(dirname(configPath), "synthos_config_override.json");
+        const overridePath = join(dirname(configPath), "QQLore_config_override.json");
         let overrideConfig = {};
 
         try {
@@ -170,7 +170,7 @@ class ConfigManagerService {
         const overridePath = await this.getOverridePath();
 
         if (!overridePath) {
-            throw new Error("无法确定 override 配置文件路径。请先创建主配置文件 synthos_config.json。");
+            throw new Error("无法确定 override 配置文件路径。请先创建主配置文件 QQLore_config.json。");
         }
 
         // 验证配置格式
@@ -192,7 +192,7 @@ class ConfigManagerService {
 
         if (!configPath) {
             throw new Error(
-                "无法确定基础配置文件路径。请先创建主配置文件 synthos_config.json，或设置 SYNTHOS_CONFIG_PATH。"
+                "无法确定基础配置文件路径。请先创建主配置文件 QQLore_config.json，或设置 QQLore_CONFIG_PATH。"
             );
         }
 

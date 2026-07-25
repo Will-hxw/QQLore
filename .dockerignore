@@ -24,11 +24,11 @@ tsconfig.tsbuildinfo
 docker/volumes
 docker/data
 docker/logs
-docker/config/synthos_config.json
-docker/config/synthos_config_override.json
+docker/config/QQLore_config.json
+docker/config/QQLore_config_override.json
 
 # Local config (contains secrets — never bake into image or build context)
-synthos_config.json
-synthos_config_override.json
+QQLore_config.json
+QQLore_config_override.json
 data/
 logs/

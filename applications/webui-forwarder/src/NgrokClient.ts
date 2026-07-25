@@ -59,7 +59,7 @@ export class NgrokClient extends Disposable {
      */
     private _resolveFrontendTargetAddr(): string | number {
         const targetPort = this._resolveFrontendTargetPort();
-        const targetHost = process.env.SYNTHOS_PUBLIC_TUNNEL_TARGET_HOST;
+        const targetHost = process.env.QQLore_PUBLIC_TUNNEL_TARGET_HOST;
 
         if (!targetHost || targetHost.trim() === "") {
             return targetPort;
@@ -69,10 +69,10 @@ export class NgrokClient extends Disposable {
     }
 
     /**
-     * 解析 SYNTHOS_PUBLIC_TUNNEL_TARGET_PORT，和 scripts/startPublicTunnel.cjs 使用同一变量名。
+     * 解析 QQLore_PUBLIC_TUNNEL_TARGET_PORT，和 scripts/startPublicTunnel.cjs 使用同一变量名。
      */
     private _resolveFrontendTargetPort(): number {
-        const rawPort = process.env.SYNTHOS_PUBLIC_TUNNEL_TARGET_PORT;
+        const rawPort = process.env.QQLore_PUBLIC_TUNNEL_TARGET_PORT;
 
         if (!rawPort || rawPort.trim() === "") {
             return DEFAULT_PUBLIC_TUNNEL_TARGET_PORT;
@@ -81,7 +81,7 @@ export class NgrokClient extends Disposable {
         const targetPort = Number(rawPort);
 
         if (!Number.isInteger(targetPort) || targetPort < 1 || targetPort > 65535) {
-            throw new Error(`SYNTHOS_PUBLIC_TUNNEL_TARGET_PORT 必须是 1 到 65535 之间的整数，当前值: ${rawPort}`);
+            throw new Error(`QQLore_PUBLIC_TUNNEL_TARGET_PORT 必须是 1 到 65535 之间的整数，当前值: ${rawPort}`);
         }
 
         return targetPort;

@@ -25,7 +25,7 @@ describe("CommonDBService", () => {
     });
 
     it("初始化主库时应启用 WAL 并设置锁等待时间", async () => {
-        tempDir = await mkdtemp(join(tmpdir(), "synthos-common-db-"));
+        tempDir = await mkdtemp(join(tmpdir(), "QQLore-common-db-"));
         const configManagerService = {
             getCurrentConfig: async () => ({
                 commonDatabase: {

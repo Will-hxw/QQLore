@@ -173,7 +173,7 @@ class InterestEmailService {
         ${topicsHtml}
     </div>
     <div class="footer">
-        <p>此邮件由 Synthos 系统自动发送，请勿直接回复</p>
+        <p>此邮件由 QQLore 系统自动发送，请勿直接回复</p>
         <p>发送时间：${new Date().toLocaleString("zh-CN")}</p>
     </div>
 </body>

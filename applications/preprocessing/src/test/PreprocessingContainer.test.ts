@@ -74,7 +74,7 @@ describe("preprocessing DI 容器", () => {
 });
 
 async function createKVPath(): Promise<{ tempRoot: string; kvPath: string }> {
-    const tempRoot = await mkdtemp(join(tmpdir(), "synthos-preprocessing-container-"));
+    const tempRoot = await mkdtemp(join(tmpdir(), "QQLore-preprocessing-container-"));
 
     return {
         tempRoot,

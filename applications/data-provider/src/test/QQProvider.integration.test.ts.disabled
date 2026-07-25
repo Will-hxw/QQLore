@@ -2,7 +2,7 @@
  * QQProvider 集成测试
  *
  * 此测试文件连接真实的 QQNT 数据库进行测试，需要：
- * 1. 在项目根目录配置 synthos_config.json
+ * 1. 在项目根目录配置 QQLore_config.json
  * 2. 配置中包含有效的 QQ.dbBasePath、dbKey、VFSExtPath
  * 3. VFS 扩展文件存在且可用
  *

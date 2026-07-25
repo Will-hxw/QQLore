@@ -7,8 +7,8 @@ cd "$ROOT_DIR"
 # ──────────────────────────────────────────────
 # MongoDB
 # ──────────────────────────────────────────────
-MONGO_HOST="${SYNTHOS_MONGO_HOST:-localhost}"
-MONGO_PORT="${SYNTHOS_MONGO_PORT:-27017}"
+MONGO_HOST="${QQLore_MONGO_HOST:-localhost}"
+MONGO_PORT="${QQLore_MONGO_PORT:-27017}"
 MONGO_URI="mongodb://${MONGO_HOST}:${MONGO_PORT}"
 
 mongo_is_running() {
@@ -38,7 +38,7 @@ start_mongod() {
         fi
     done
     # Last resort: create a temp data dir
-    local tmp_dir="$HOME/.synthos-mongo-data"
+    local tmp_dir="$HOME/.QQLore-mongo-data"
     mkdir -p "$tmp_dir"
     echo "[run.sh] 使用临时数据目录: $tmp_dir"
     mongod --dbpath "$tmp_dir" --fork --logpath /tmp/mongod-runsh.log 2>/dev/null
@@ -78,14 +78,14 @@ else
     # 5) Docker fallback
     if ! $started && command -v docker &>/dev/null; then
         echo "[run.sh] 通过 Docker 启动 MongoDB..."
-        docker run -d --name synthos-mongo-runsh \
+        docker run -d --name QQLore-mongo-runsh \
             -p "${MONGO_PORT}:27017" \
             mongo:7 2>/dev/null && started=true
     fi
 
     if ! $started; then
         echo "[run.sh] 错误：无法自动启动 MongoDB。"
-        echo "[run.sh] 请手动启动 MongoDB 后重试，或设置 SYNTHOS_MONGODB_URL 指向已有实例。"
+        echo "[run.sh] 请手动启动 MongoDB 后重试，或设置 QQLore_MONGODB_URL 指向已有实例。"
         echo "[run.sh] 安装指引：https://www.mongodb.com/try/download/community"
         exit 1
     fi

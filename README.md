@@ -1,5 +1,5 @@
 <p align="center">
-  <h1 align="center">Synthos</h1>
+  <h1 align="center">QQLore</h1>
   <p align="center"><strong>Agentic Retrieval for Instant Messaging</strong></p>
   <p align="center">面向即时通信群聊消息的 Agentic 检索与知识整合系统</p>
 </p>
@@ -11,7 +11,7 @@
   <a href="#-贡献指南"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
 </p>
 
-> 本项目基于 [g122622/synthos](https://github.com/g122622/synthos) 进行开发。
+> 本项目基于 [g122622/QQLore](https://github.com/g122622/QQLore) 进行开发。
 
 ---
 
@@ -19,7 +19,7 @@
 
 IM 群聊消息天然碎片化：话题在多轮对话中交织演进，有价值的信息分散在不同时段、不同群组中，事后回溯和跨时段关联极为困难。传统关键词搜索只能匹配字面，无法理解语义，更无法还原事件上下文和话题演化脉络。
 
-Synthos 以 Agentic Retrieval 为核心思路，将 LLM 的意图理解能力与向量检索的语义匹配能力结合，在消息、事件、主题三个层级上组织知识，让用户能够围绕任意兴趣点获取整合后的信息、还原事件全貌、追踪话题从产生到消亡的完整过程。
+QQLore 以 Agentic Retrieval 为核心思路，将 LLM 的意图理解能力与向量检索的语义匹配能力结合，在消息、事件、主题三个层级上组织知识，让用户能够围绕任意兴趣点获取整合后的信息、还原事件全貌、追踪话题从产生到消亡的完整过程。
 
 ---
 
@@ -49,15 +49,15 @@ React SPA 提供搜索问答界面、话题浏览、兴趣度排行、日报生�
 
 ```bash
 # 1. 克隆项目
-git clone https://github.com/Will-hxw/synthos.git
-cd synthos
+git clone https://github.com/Will-hxw/QQLore.git
+cd QQLore
 
 # 2. 安装依赖
 pnpm install
 
 # 3. 创建配置文件
-cp synthos_config.example.json synthos_config.json
-# 编辑 synthos_config.json，填入 LLM API Key 等必要配置
+cp QQLore_config.example.json QQLore_config.json
+# 编辑 QQLore_config.json，填入 LLM API Key 等必要配置
 
 # 4. 下载 Embedding 模型
 ollama pull bge-m3
@@ -85,7 +85,7 @@ bash run.sh
 
 ## 🏗 系统架构
 
-![系统架构图](./docs/assets/Synthos架构7.drawio.png)
+![系统架构图](./docs/assets/QQLore架构7.drawio.png)
 
 ### 检索与问答数据流
 
@@ -183,7 +183,7 @@ corepack prepare pnpm@10.15.0 --activate
 
 下载并安装 [MongoDB Community Edition](https://www.mongodb.com/try/download/community)，确保服务运行在 `localhost:27017`。
 
-如果你的 MongoDB 使用不同地址，可通过 `SYNTHOS_MONGODB_URL` 环境变量覆盖（见[环境变量](#-环境变量)表格）。
+如果你的 MongoDB 使用不同地址，可通过 `QQLore_MONGODB_URL` 环境变量覆盖（见[环境变量](#-环境变量)表格）。
 
 ### 3. 安装 Ollama 与 Embedding 模型
 
@@ -206,16 +206,16 @@ curl http://localhost:11434/api/tags
 从模板创建配置文件：
 
 ```bash
-cp synthos_config.example.json synthos_config.json
+cp QQLore_config.example.json QQLore_config.json
 ```
 
 完整字段格式参考：[`common/services/config/schemas/GlobalConfig.ts`](./common/services/config/schemas/GlobalConfig.ts)。
 
-配置面板不会自动创建主配置文件。首次使用仍需先复制 `synthos_config.example.json`。如果 `synthos_config.json` 缺失、JSON 格式错误或模型引用无效，配置面板会显示明确错误；修复后可继续使用 `pnpm dev:config` 可视化编辑。
+配置面板不会自动创建主配置文件。首次使用仍需先复制 `QQLore_config.example.json`。如果 `QQLore_config.json` 缺失、JSON 格式错误或模型引用无效，配置面板会显示明确错误；修复后可继续使用 `pnpm dev:config` 可视化编辑。
 
 ### 5. 配置 LLM 模型
 
-编辑 `synthos_config.json` 中的 `ai.models` 和 `ai.defaultModelConfig`：
+编辑 `QQLore_config.json` 中的 `ai.models` 和 `ai.defaultModelConfig`：
 
 ```json
 {
@@ -286,7 +286,7 @@ cp synthos_config.example.json synthos_config.json
 }
 ```
 
-请把真实 OCR.space 和 DashScope API Key 放在本地 `synthos_config.json` 或 ignored override 配置中，不要提交到仓库。`processOnlyNewMessages` 默认开启，v1 不做历史图片全量回填。
+请把真实 OCR.space 和 DashScope API Key 放在本地 `QQLore_config.json` 或 ignored override 配置中，不要提交到仓库。`processOnlyNewMessages` 默认开启，v1 不做历史图片全量回填。
 
 ### 7. 配置 QQ 数据源
 
@@ -405,7 +405,7 @@ Docker 模式默认不会抓取 QQ 数据。`data-provider` 必须在宿主机�
 
 ```bash
 # 1. 复制 Docker 专用配置模板
-cp docker/config/synthos_config.docker.example.json docker/config/synthos_config.json
+cp docker/config/QQLore_config.docker.example.json docker/config/QQLore_config.json
 
 # 2. 编辑配置，填入 LLM API Key（其余字段已针对 Docker 环境预配置好）
 #    必改：ai.models.<name>.apiKey 和 ai.defaultModelConfig.apiKey
@@ -421,17 +421,17 @@ docker compose up -d
 如需自动拉取 QQ 数据，请另开一个宿主机 PowerShell，在仓库根目录执行：
 
 ```powershell
-$env:SYNTHOS_CONFIG_PATH="D:\path\to\synthos\docker\config\synthos_config.json"
-$env:SYNTHOS_MONGODB_URL="mongodb://localhost:27017/synthos"
+$env:QQLore_CONFIG_PATH="D:\path\to\QQLore\docker\config\QQLore_config.json"
+$env:QQLore_MONGODB_URL="mongodb://localhost:27017/QQLore"
 pnpm --filter data-provider dev
 ```
 
 如果 WebUI 没有话题数据，优先检查：
 
 - 宿主机 `data-provider` 是否正在运行；
-- `docker/config/synthos_config.json` 是否配置了目标群号；
+- `docker/config/QQLore_config.json` 是否配置了目标群号；
 - QQ `dbKey`、`dbBasePath`、`VFSExtPath` 是否指向宿主机真实路径；
-- 宿主机 `data-provider` 是否连接到了 Docker 暴露的 `mongodb://localhost:27017/synthos`。
+- 宿主机 `data-provider` 是否连接到了 Docker 暴露的 `mongodb://localhost:27017/QQLore`。
 
 ### 使用内置 Ollama（可选）
 
@@ -439,9 +439,9 @@ pnpm --filter data-provider dev
 
 ```bash
 docker compose --profile ollama up -d
-docker exec -it synthos-ollama ollama pull bge-m3
+docker exec -it QQLore-ollama ollama pull bge-m3
 
-# 同时修改 docker/config/synthos_config.json：
+# 同时修改 docker/config/QQLore_config.json：
 # "ollamaBaseURL": "http://ollama:11434"  ← 改为 Ollama 服务名
 ```
 
@@ -449,11 +449,11 @@ docker exec -it synthos-ollama ollama pull bge-m3
 
 | 服务 | 容器名 | 端口 |
 |------|--------|------|
-| MongoDB | `synthos-mongo` | `27017` |
-| AI Model | `synthos-ai-model` | `7979` |
-| WebUI Backend | `synthos-webui-backend` | `3002` |
-| WebUI Frontend (Nginx) | `synthos-webui-frontend` | `8080` |
-| Ollama（需 `--profile ollama`） | `synthos-ollama` | `11434` |
+| MongoDB | `QQLore-mongo` | `27017` |
+| AI Model | `QQLore-ai-model` | `7979` |
+| WebUI Backend | `QQLore-webui-backend` | `3002` |
+| WebUI Frontend (Nginx) | `QQLore-webui-frontend` | `8080` |
+| Ollama（需 `--profile ollama`） | `QQLore-ollama` | `11434` |
 
 Docker 部署仍受 `data-provider` 的宿主机约束影响：QQ NT 数据库目录、数据库密钥和 SQLite VFS 原生扩展必须来自宿主机环境。仅部署 WebUI、后端、AI Model 和 MongoDB 不会自动产生 QQ 聊天数据；需要确认 `dataProviders.QQ.dbBasePath`、`VFSExtPath` 和挂载路径都指向真实可读位置。
 
@@ -475,21 +475,21 @@ Docker 部署仍受 `data-provider` 的宿主机约束影响：QQ NT 数据库�
 
 | 变量名 | 默认值 | 说明 |
 |--------|--------|------|
-| `SYNTHOS_CONFIG_PATH` | `./synthos_config.json` | 配置文件路径 |
-| `SYNTHOS_MONGODB_URL` | `mongodb://localhost:27017/synthos` | MongoDB 连接地址（优先于 `MONGODB_URL`） |
+| `QQLore_CONFIG_PATH` | `./QQLore_config.json` | 配置文件路径 |
+| `QQLore_MONGODB_URL` | `mongodb://localhost:27017/QQLore` | MongoDB 连接地址（优先于 `MONGODB_URL`） |
 | `MONGODB_URL` | — | MongoDB 连接地址（备选） |
-| `SYNTHOS_AI_RPC_BASE_URL` | `http://localhost:7979` | AI RPC 服务地址 |
+| `QQLore_AI_RPC_BASE_URL` | `http://localhost:7979` | AI RPC 服务地址 |
 | `CONFIG_PANEL_MODE` | `false` | 启用配置面板模式 |
 | `CONFIG_PANEL_PORT` | `3002` | 配置面板模式下的后端端口 |
 | `VITE_CONFIG_PANEL_MODE` | `false` | 前端配置面板模式 |
 | `DEV_RUNNER_DEBUG` | `0` | 开发运行器调试日志（`1` / `true`） |
-| `SYNTHOS_PUBLIC_TUNNEL_TARGET_PORT` | `3011` | 公网隧道目标端口 |
-| `SYNTHOS_PUBLIC_TUNNEL_TARGET_HOST` | `127.0.0.1` | 公网隧道目标主机 |
-| `SYNTHOS_NGROK_BIN` | - | ngrok 可执行文件路径；未设置时优先使用仓库内依赖，再回退到 `PATH` |
-| `SYNTHOS_PUBLIC_PREVIEW_HOST` | `127.0.0.1` | 静态预览服务主机 |
-| `SYNTHOS_PUBLIC_PREVIEW_PORT` | `3012` | 静态预览服务端口 |
-| `SYNTHOS_WEBUI_BACKEND_HOST` | `127.0.0.1` | 后端服务主机（公网转发用） |
-| `SYNTHOS_WEBUI_BACKEND_PORT` | `3002` | 后端服务端口（公网转发用） |
+| `QQLore_PUBLIC_TUNNEL_TARGET_PORT` | `3011` | 公网隧道目标端口 |
+| `QQLore_PUBLIC_TUNNEL_TARGET_HOST` | `127.0.0.1` | 公网隧道目标主机 |
+| `QQLore_NGROK_BIN` | - | ngrok 可执行文件路径；未设置时优先使用仓库内依赖，再回退到 `PATH` |
+| `QQLore_PUBLIC_PREVIEW_HOST` | `127.0.0.1` | 静态预览服务主机 |
+| `QQLore_PUBLIC_PREVIEW_PORT` | `3012` | 静态预览服务端口 |
+| `QQLore_WEBUI_BACKEND_HOST` | `127.0.0.1` | 后端服务主机（公网转发用） |
+| `QQLore_WEBUI_BACKEND_PORT` | `3002` | 后端服务端口（公网转发用） |
 
 ---
 
@@ -530,7 +530,7 @@ Docker 部署仍受 `data-provider` 的宿主机约束影响：QQ NT 数据库�
 ## 📂 项目结构
 
 ```
-synthos/
+QQLore/
 ├── applications/
 │   ├── ai-model/          # AI 模型服务：向量化、摘要、语义检索、Agent 对话、兴趣度
 │   ├── data-provider/     # QQ 数据源适配器（Win / macOS ARM）
@@ -551,7 +551,7 @@ synthos/
 ├── docs/                  # 文档与截图
 ├── scripts/               # 构建与开发脚本
 ├── assets/                # 静态资源（SQLite VFS 插件等）
-├── synthos_config.example.json  # 配置模板
+├── QQLore_config.example.json  # 配置模板
 ├── docker-compose.yml     # Docker 编排
 ├── run.bat                # Windows 一键启动
 ├── run.sh                 # Linux/macOS 一键启动
@@ -591,7 +591,7 @@ synthos/
 [MongoDB 检查] MongoDB 不可达，启动已中止。
 ```
 
-**解决：** 确保 MongoDB 服务正在运行，或设置 `SYNTHOS_MONGODB_URL` 指向你的 MongoDB 实例。
+**解决：** 确保 MongoDB 服务正在运行，或设置 `QQLore_MONGODB_URL` 指向你的 MongoDB 实例。
 
 ```bash
 # Windows
@@ -622,7 +622,7 @@ curl http://localhost:11434/api/tags
 
 ### 端口被占用
 
-默认端口 `3011` / `3002` / `7979` 被占用时，修改 `synthos_config.json` 中对应端口即可。
+默认端口 `3011` / `3002` / `7979` 被占用时，修改 `QQLore_config.json` 中对应端口即可。
 
 ### Windows native 依赖安装失败排查
 
@@ -688,4 +688,4 @@ pnpm install
 
 ## 📄 许可证
 
-[MIT](./LICENSE) © 2025-present Synthos
+[MIT](./LICENSE) © 2025-present QQLore

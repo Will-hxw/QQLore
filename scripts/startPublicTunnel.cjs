@@ -6,14 +6,14 @@ const http = require("http");
 const net = require("net");
 const path = require("path");
 
-const TARGET_PORT = Number(process.env.SYNTHOS_PUBLIC_TUNNEL_TARGET_PORT || "3011");
-const TARGET_HOST = process.env.SYNTHOS_PUBLIC_TUNNEL_TARGET_HOST || "127.0.0.1";
-const READY_FILE = process.env.SYNTHOS_PUBLIC_TUNNEL_READY_FILE || "";
+const TARGET_PORT = Number(process.env.QQLore_PUBLIC_TUNNEL_TARGET_PORT || "3011");
+const TARGET_HOST = process.env.QQLore_PUBLIC_TUNNEL_TARGET_HOST || "127.0.0.1";
+const READY_FILE = process.env.QQLore_PUBLIC_TUNNEL_READY_FILE || "";
 const ROOT_DIR = path.resolve(__dirname, "..");
 const NGROK_INSPECTOR_TUNNELS_URL = "http://127.0.0.1:4040/api/tunnels";
 const START_TIMEOUT_MS = 60 * 1000;
 const INSPECTOR_TIMEOUT_MS = 3000;
-const TARGET_WAIT_TIMEOUT_MS = Number(process.env.SYNTHOS_PUBLIC_TUNNEL_TARGET_WAIT_TIMEOUT_MS || "120000");
+const TARGET_WAIT_TIMEOUT_MS = Number(process.env.QQLore_PUBLIC_TUNNEL_TARGET_WAIT_TIMEOUT_MS || "120000");
 const TARGET_WAIT_INTERVAL_MS = 500;
 const PROXY_ENV_KEYS = [
     "HTTP_PROXY",
@@ -74,7 +74,7 @@ function resolveNgrokCommand(options = {}) {
     const rootDir = options.rootDir || ROOT_DIR;
     const platform = options.platform || process.platform;
     const fileExists = options.existsSync || existsSync;
-    const envBin = String(options.envBin || process.env.SYNTHOS_NGROK_BIN || "").trim();
+    const envBin = String(options.envBin || process.env.QQLore_NGROK_BIN || "").trim();
 
     if (envBin) {
         return envBin;

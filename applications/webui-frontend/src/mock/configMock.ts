@@ -33,7 +33,7 @@ let overrideConfig: Record<string, unknown> = {};
 const buildMockSchema = (): JsonSchema => {
     return {
         type: "object",
-        title: "Synthos 配置（Mock）",
+        title: "QQLore 配置（Mock）",
         description: "用于前端 Mock 展示的简化 Schema，仅覆盖常见字段。",
         properties: {
             ai: {
