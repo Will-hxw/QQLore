@@ -85,7 +85,7 @@ bash run.sh
 
 ## 🏗 系统架构
 
-![系统架构图](./docs/assets/QQLore架构7.drawio.png)
+![系统架构图](./docs/assets/老架构图.png)
 
 ### 检索与问答数据流
 
