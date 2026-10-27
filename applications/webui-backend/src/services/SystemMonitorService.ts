@@ -78,45 +78,6 @@ export class SystemMonitorService {
             storageStats.kvStorePersistent.size +
             storageStats.logs.size;
 
-        // 2. 收集各模块CPU/内存占用 在windows下pidusage表现不佳，会有巨大资源占用，暂时注释
-        // const modulesStats: Record<string, { cpu: number; memory: number }> = {};
-        // try {
-        //     // 从 logs/pids.json 读取各模块PID（由 launchAll.cjs 生成）
-        //     // 假设日志目录为 config.logger.logDirectory，或相对于项目根目录
-        //     // 可以尝试从日志目录推断根目录，或直接用固定路径 logs/pids.json
-        //     // ConfigManagerService 没有直接给出根目录，假定标准结构。
-        //     // config.logger.logDirectory 通常为绝对路径或工作区相对路径。
-        //     // 默认假设 pids.json 就在 logs 目录下。
-        //     // launchAll.cjs 生成在 `logs/pids.json`。
-
-        //     // 如果 logDirectory 被自定义，可能会有差异，但通常指向 logs/。
-        //     // 优先尝试在配置的日志目录下找 logs/pids.json。
-        //     // launchAll.cjs 设置: const logDir = path.join(rootDir, "logs");
-
-        //     let pidFilePath = await findFileUpwards("pids.json");
-        //     if (!pidFilePath) {
-        //         throw new Error("Cannot find pids.json file upwards from current directory");
-        //     }
-
-        //     const pidsContent = await fs.readFile(pidFilePath, "utf-8");
-        //     const pidMap = JSON.parse(pidsContent) as Record<string, number>;
-
-        //     for (const [name, pid] of Object.entries(pidMap)) {
-        //         try {
-        //             const stats = await pidusage(pid);
-        //             modulesStats[name] = {
-        //                 cpu: stats.cpu,
-        //                 memory: stats.memory
-        //             };
-        //         } catch (e) {
-        //             // 进程可能已退出
-        //             modulesStats[name] = { cpu: 0, memory: 0 };
-        //         }
-        //     }
-        // } catch (error) {
-        //     this.LOGGER.error(`收集系统模块资源占用失败: ${error}`);
-        // }
-
         return {
             timestamp,
             storage: storageStats,

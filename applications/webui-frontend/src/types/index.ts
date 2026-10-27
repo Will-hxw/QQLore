@@ -10,7 +10,6 @@ export * from "./api";
 export * from "./chat";
 export * from "./config";
 export * from "./group";
-export * from "./log";
 export * from "./notification";
 export * from "./rag";
 export * from "./report";

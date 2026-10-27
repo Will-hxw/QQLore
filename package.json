@@ -16,7 +16,6 @@
     "dev:webui": "node scripts/launchDevGroup.cjs --group webui",
     "dev:forwarder": "node scripts/launchDevGroup.cjs --group forwarder",
     "dev:public-preview": "node scripts/launchDevGroup.cjs --group public-preview",
-    "test": "vitest",
     "linecount": "node scripts/countLines.mjs",
     "prepare": "husky"
   },
@@ -70,7 +69,6 @@
     "estree-walker": "^3.0.3",
     "husky": "^9.1.7",
     "magic-string": "^0.30.21",
-    "tsconfig-paths": "^4.2.0",
-    "vitest": "^4.0.3"
+    "tsconfig-paths": "^4.2.0"
   }
 }

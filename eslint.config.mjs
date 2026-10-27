@@ -28,7 +28,6 @@ export default defineConfig([
         "**/dist",
         "esm/*",
         "public/*",
-        "tests/*",
         "scripts/*",
         "**/*.config.js",
         "**/.DS_Store",
@@ -38,7 +37,6 @@ export default defineConfig([
         "**/build",
         "!**/.commitlintrc.cjs",
         "!**/.lintstagedrc.cjs",
-        "!**/jest.config.js",
         "!**/plopfile.js",
         "!**/tsup.config.ts"
     ]),

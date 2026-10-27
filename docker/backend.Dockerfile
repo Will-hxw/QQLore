@@ -13,7 +13,7 @@ RUN corepack enable \
 WORKDIR /app
 
 # Copy workspace sources
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json vitest.config.ts commitlint.config.js ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json commitlint.config.js ./
 COPY scripts ./scripts
 COPY common ./common
 COPY applications ./applications

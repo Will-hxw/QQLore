@@ -38,8 +38,7 @@ src/
 ├── services/         # 邮件等服务
 ├── tasks/            # 任务实现（摘要、报告、兴趣评分等）
 ├── utils/            # 工具函数
-├── agent-langgraph/   # LangGraph 版 Agent（含 checkpointer）
-└── test/             # 单元测试和集成测试
+└── agent-langgraph/   # LangGraph 版 Agent（含 checkpointer）
 ```
 
 ## Agent 说明（LangGraph）

@@ -5,12 +5,10 @@
  * 执行以下步骤：
  * 1. 构建 common
  * 2. 在所有子项目中执行类型检查
- * 3. 如果涉及测试文件，运行测试
- * 4. 对变更文件执行 eslint --fix 和 prettier --write 格式化代码
+ * 3. 对变更文件执行 eslint --fix 和 prettier --write 格式化代码
  */
 
 import { execSync } from "child_process";
-import { readFileSync } from "fs";
 import { join } from "path";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
@@ -67,20 +65,11 @@ function getUnstagedFiles() {
     }
 }
 
-// 检查是否涉及测试文件
+// 检查待格式化文件是否包含未暂存改动
 function findFormattedFilesWithUnstagedChanges(stagedFormatFiles, unstagedFiles) {
     const unstagedSet = new Set(unstagedFiles.map(normalizeRepoPath));
 
     return stagedFormatFiles.filter(file => unstagedSet.has(normalizeRepoPath(file)));
-}
-
-function hasTestFiles(files) {
-    return files.some(file => file.includes(".test.") || file.includes(".spec.") || file.includes("/test/"));
-}
-
-// 获取变更的测试文件列表
-function getChangedTestFiles(files) {
-    return files.filter(file => file.includes(".test.") || file.includes(".spec.") || file.includes("/test/"));
 }
 
 // 执行命令并输出结果
@@ -183,31 +172,7 @@ function main() {
         return 1;
     }
 
-    // 步骤 3: 如果涉及测试文件，运行测试
-    // if (hasTestFiles(stagedFiles)) {
-    //     const changedTestFiles = getChangedTestFiles(stagedFiles);
-    //     console.log(`\n检测到测试文件变更，共 ${changedTestFiles.length} 个测试文件:`);
-    //     changedTestFiles.forEach(file => console.log(`  - ${file}`));
-
-    //     // 提取测试文件名（不带路径）并传递给 pnpm test
-    //     const testFileNames = changedTestFiles
-    //         .map(file => {
-    //             const parts = file.split(/[/\\]/);
-    //             return parts[parts.length - 1];
-    //         })
-    //         .join(" ");
-
-    //     if (!execCommand(`pnpm test ${testFileNames}`, rootDir, "运行测试")) {
-    //         hasError = true;
-    //     }
-    // }
-
-    // if (hasError) {
-    //     console.error("\n✗ Pre-commit 检查失败，请修复错误后重试");
-    //     return 1;
-    // }
-
-    // 步骤 4: 对变更文件执行 eslint --fix 和 prettier --write 格式化代码（仅限初始的 staged 文件）
+    // 步骤 3: 对变更文件执行 eslint --fix 和 prettier --write 格式化代码（仅限初始的 staged 文件）
     console.log("\n格式化代码...");
 
     // 过滤出需要 eslint 处理的文件
