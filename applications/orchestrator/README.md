@@ -1,47 +1,43 @@
-# Orchestrator
+# `@qqlore/orchestrator` — Pipeline & Report Scheduler
 
-Pipeline 调度器，按顺序串联执行各个数据处理任务。
+Lightweight workflow coordinator that serializes QQLore's offline knowledge distillation pipeline and schedules periodic intelligence briefings via MongoDB-backed `Agenda` jobs.
 
-## 功能特性
+## Responsibilities
 
-- **任务编排**：按预定顺序调度和执行数据处理任务
-- **报告生成调度**：定时触发报告生成流程
+- **Serialized Main Pipeline** — Coordinates incremental knowledge production in strict stage order, halting downstream stages on upstream failure to guarantee state consistency:
+    1. `ProvideData` (`data-provider`)
+    2. `ImageUnderstanding` (`ai-model`)
+    3. `Preprocess` (`preprocessing`)
+    4. `AudioTranscription` (`ai-model`)
+    5. `AISummarize` (`ai-model`)
+    6. `GenerateEmbedding` (`ai-model`)
+    7. `InterestScore` (`ai-model`)
+    8. `LLMInterestEvaluationAndNotification` (`ai-model`)
+- **Independent Report Scheduling** — Triggers idempotent **Half-Daily**, rolling 7-day **Weekly**, and rolling 30-day **Monthly** report generation jobs based on user-configured schedules.
 
-## 项目结构
+## Directory Structure
 
-```
+```text
 src/
-├── schedulers/         # 调度器实现
-│   └── reportScheduler.ts  # 报告生成调度器
-└── index.ts           # 主入口
+├── schedulers/
+│   └── reportScheduler.ts # Periodic report trigger logic
+└── index.ts               # Main pipeline loop & bootstrap entry
 ```
 
-## 工作流程
-
-Orchestrator 负责协调各个数据处理任务的执行顺序：
-
-1. 数据预处理（preprocessing）
-2. 数据提供（data-provider）
-3. AI模型处理（ai-model）
-4. 报告生成
-
-## 开发命令
+## Development Commands
 
 ```bash
-# 构建
+# Build
 pnpm run build
 
-# 开发运行
+# Run in development mode
 pnpm run dev
+
+# Type check
+npx tsc --noEmit
 ```
 
-## 设计原则
+## Architecture Notes
 
-- 各任务通过定义良好的接口进行通信
-- 任务之间解耦，每个任务独立运行
-- 调度器只负责编排，不包含业务逻辑
-
-## 依赖说明
-
-- 本项目依赖 `common` 目录下的公共代码
-- 通过RPC或消息队列与其他服务通信
+- Contains zero domain/ML business logic; interacts with worker services strictly through shared `Agenda` task contracts in `common/scheduler`.
+- Uses job-ID polling, lock renewal (`job.touch()`), and bounded timeouts to ensure deterministic stage progression.

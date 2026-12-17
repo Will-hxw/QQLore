@@ -1,53 +1,51 @@
-# Data Provider Service
+# `@qqlore/data-provider` — Instant Messaging Ingestion Service
 
-数据提供者服务，从即时通讯（如QQ）数据库中提取和解析聊天消息数据。
+Host-side data ingestion microservice responsible for decrypting, decoding, and normalizing local QQNT desktop databases into QQLore's unified `RawChatMessage` and media metadata model.
 
-## 功能特性
+## Responsibilities
 
-- **消息提取**：从QQ数据库中提取群组聊天消息
-- **消息解析**：解析protobuf格式的消息内容
-- **消息格式化**：将原始消息转换为结构化数据
-- **数据提供**：通过统一的接口向其他服务提供消息数据
+- **Encrypted Local DB Access** — Reads QQNT `nt_msg.db` and auxiliary media/file databases using platform-specific SQLite/SQLCipher VFS extensions (`win_x86` `.dll` / `mac_arm64` `.dylib`).
+- **Recursive Protobuf Decoding** — Parses text, emojis, images, audio, group files, videos, app/XML cards, reply chains (`replyMsgSeq` &rarr; `quotedMsgId`), and recursively unpacked forwarded threads.
+- **Incremental Sync & Reconciliation** — Performs overlap-safe incremental timestamp sync alongside cursor-based `sourceReconcile` historical backfill with transactional, idempotent upserts.
+- **Provider Abstraction** — Exposes a unified `IIMProvider` contract designed for extensibility to additional instant-messaging connectors.
 
-## 技术栈
+## Platform Support
 
-- **protobufjs**：Protocol Buffers解析
-- **axios**：HTTP客户端
+| Platform | VFS Extension | Status |
+| --- | --- | --- |
+| Windows x86_64 | `assets/sqlite_vfs_plugins/win_x86/sqlite_ext_ntqq_db.dll` | Supported |
+| macOS Apple Silicon | `assets/sqlite_vfs_plugins/mac_arm64/libsqlite_ext_ntqq_db.dylib` | Supported |
+| Linux / Docker | — | Host-only (cannot run inside container) |
 
-## 项目结构
+## Directory Structure
 
-```
+```text
 src/
-├── di/                    # 依赖注入容器
-├── providers/             # 数据提供者实现
-│   ├── contracts/         # 提供者接口定义
-│   └── QQProvider/        # QQ消息提供者
-│       ├── parsers/       # protobuf消息解析器
-│       ├── @types/        # 类型定义
-│       └── docs/          # 文档和说明
-└── tasks/                 # 数据提供任务
+├── di/                    # TSyringe dependency injection setup
+├── providers/
+│   ├── contracts/         # Unified IIMProvider interface
+│   └── QQProvider/        # QQNT database reader & recursive Protobuf parsers
+│       ├── @types/
+│       ├── docs/
+│       └── parsers/
+└── tasks/                 # Agenda ingestion jobs (ProvideDataTask)
 ```
 
-## QQ Provider 说明
-
-QQ Provider负责从QQ数据库中读取消息并进行解析：
-
-- 支持解析QQ群组消息
-- 处理消息正文、图片、语音等多种消息类型
-- 使用protobuf解析消息内容
-
-## 开发命令
+## Development Commands
 
 ```bash
-# 构建
+# Build
 pnpm run build
 
-# 开发运行
+# Run in development mode
 pnpm run dev
+
+# Type check
+npx tsc --noEmit
 ```
 
-## 依赖说明
+## Architecture Notes
 
-- 本项目依赖 `common` 目录下的公共代码
-- 需要通过 tsyringe 进行依赖注入
-- 使用统一的 IIMProvider 接口提供数据
+- Must run on the host OS when using Docker Compose (`pnpm --filter data-provider dev` with `QQLore_MONGODB_URL=mongodb://localhost:27017/QQLore`).
+- Consumes shared database and config services from `common/` via `TSyringe`.
+- See the root [README](../../README.md) for database key setup and configuration details.

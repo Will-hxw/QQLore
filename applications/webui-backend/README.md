@@ -1,50 +1,39 @@
-# WebUI Backend
+# `@qqlore/webui-backend` — REST & SSE API Gateway
 
-WebUI 后端接口服务，提供HTTP API接口供前端调用。
+Express 5 backend service serving QQLore's WebUI frontend over HTTP/REST and Server-Sent Events (SSE), mediating AI RPC calls, user reading state, and visual configuration management.
 
-## 功能特性
+## Responsibilities
 
-- **RESTful API**：提供标准化的HTTP接口
-- **参数校验**：使用 Zod 进行请求参数校验
-- **CORS支持**：支持跨域请求
-- **配置面板**：提供配置管理接口
+- **Knowledge & Retrieval API** — Exposes Zod-validated endpoints for latest topics (`scoreV1` interest sorting, filters, pagination), group/message lookups, semantic search, Multi-Query RAG Q&A, and intelligence reports.
+- **Streaming Agent Gateway (SSE)** — Proxies `LangGraph` agent executions from `ai-model` (`tRPC`), streaming real-time `token`, `tool_call`, `tool_result`, `done`, and `error` events with 15-second heartbeats, per-conversation concurrency locking, and client abort propagation.
+- **Decoupled User State** — Manages topic/report read & bookmark state and persistent RAG Q&A history without mutating underlying distilled knowledge.
+- **Visual Configuration Mode** — Dedicated `configPanelIndex` mode serving JSON Schema generation, live config inspection, base/override read-write, and dry-run Zod validation.
 
-## 技术栈
+## Key Technologies
 
-- **Express**：Web应用框架
-- **Zod**：数据验证库
-- **CORS**：跨域资源共享
+- **Express 5** — HTTP & SSE server (default port `:3002`)
+- **Zod** — Strict request/response validation (`src/schemas`)
+- **tRPC Client** — Typed communication with `ai-model` (`:7979`)
+- **TSyringe** — Dependency injection over `common/services`
 
-## 项目结构
-
-```
-src/
-├── index.ts           # 主入口
-├── configPanelIndex.ts # 配置面板入口
-└── 其他业务代码...
-```
-
-## 开发命令
+## Development Commands
 
 ```bash
-# 构建
+# Build
 pnpm run build
 
-# 启动主服务
+# Run main API server
 pnpm run dev
 
-# 启动配置面板服务
+# Run in visual config-panel mode
 pnpm run dev:config-panel
+
+# Type check
+npx tsc --noEmit
 ```
 
-## API规范
+## Architecture Notes
 
-- 所有请求参数必须通过 Zod schema 进行校验
-- 错误处理遵循统一规范
-- 返回格式保持一致
-
-## 依赖说明
-
-- 本项目依赖 `common` 目录下的公共代码
-- 前后端通过 HTTP 接口通信
-- 参数校验使用 `src/schemas` 目录下的 schema 定义
+- Communicates with `webui-frontend` exclusively via HTTP/REST and SSE (no tRPC exposed to the browser).
+- All endpoints validate parameters through schemas under `src/schemas`.
+- See the root [README](../../README.md#api-reference) for the complete endpoint table.

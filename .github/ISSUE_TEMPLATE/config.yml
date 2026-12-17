@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Report
+    url: https://github.com/Will-hxw/QQLore/security/advisories/new
+    about: Privately report security vulnerabilities instead of opening a public issue.
+  - name: Technical Architecture Whitepaper
+    url: https://github.com/Will-hxw/QQLore/blob/main/docs/QQLore%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%B5%81.md
+    about: Review QQLore's detailed data model, retrieval pipeline, and state-machine specifications.

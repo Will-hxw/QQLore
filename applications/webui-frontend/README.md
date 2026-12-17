@@ -1,68 +1,58 @@
-# WebUI Frontend
+# `@qqlore/webui-frontend` — React Web Interface
 
-WebUI 前端项目，提供用户友好的图形界面。
+Self-contained React 18 Single-Page Application providing QQLore's interactive workspace for topic exploration, periodic intelligence briefings, semantic search, Multi-Query RAG Q&A, streaming Agent chat, and visual configuration.
 
-## 功能特性
+## Capabilities
 
-- **现代化UI**：基于 HeroUI 组件库的精美界面
-- **数据可视化**：使用 ECharts 进行数据展示
-- **响应式设计**：适配不同屏幕尺寸
-- **路由管理**：使用 React Router 进行页面导航
-- **Markdown渲染**：支持 Markdown 格式的内容显示
+- **Latest Topics Feed** — Filter by time window, group, keyword, read/bookmark status, and sort by recency or deterministic interest score (`scoreV1`), with full URL state synchronization.
+- **Intelligence Reports Center** — Browse Half-Daily, Weekly, and Monthly briefings with Markdown rendering, interactive `[Topic N]` citation highlights, citation heatmaps, and dual-layer report/topic bookmarking.
+- **AI Search, RAG & Agent Workspace** — Switch seamlessly between pure Semantic Search, Multi-Query RAG Q&A, and Autonomous Agent chat with live SSE tool-call traces (`rag_search` / `sql_query`), token telemetry, and persistent conversation history.
+- **Visual Configuration Panel** — Schema-driven editor backed by `webui-backend` Zod validation.
+- **Responsive Light & Dark UI** — Compact mobile-friendly layout built with HeroUI, Tailwind CSS 4, Framer Motion, and ECharts.
 
-## 技术栈
+## Key Technologies
 
-- **React 18**：UI框架
-- **Vite**：构建工具
-- **HeroUI**：React组件库
-- **TailwindCSS**：CSS框架
-- **ECharts**：数据可视化库
-- **React Router**：路由管理
-- **Framer Motion**：动画库
-- **Lucide React**：图标库
+- **React 18 + TypeScript + Vite** (default port `:3011`)
+- **HeroUI & Tailwind CSS 4** — Component system and styling
+- **ECharts** — Analytics and citation visualizations
+- **React Router, Framer Motion & Lucide React**
 
-## 开发命令
+## Directory Structure
+
+```text
+src/
+├── components/    # Reusable UI components & topic citation cards
+├── hooks/         # Custom React hooks
+├── pages/         # Route views (latest-topics, reports, ai-chat, config, groups)
+├── router/        # Client-side routing
+├── utils/         # Frontend helpers
+└── main.tsx       # SPA bootstrap entry
+```
+
+## Development Commands
+
+> Always install dependencies from the **monorepo root** (`pnpm install`), never inside this directory.
 
 ```bash
-# 安装 monorepo 依赖（必须在仓库根目录执行，不要在子项目目录单独安装）
-pnpm i
-
-# 启动前端开发服务器（在本子项目目录或使用根目录过滤命令均可）
+# Start Vite dev server
 pnpm dev
 
-# 启动开发服务器（使用mock数据）
+# Start dev server with mock data
 pnpm dev:mock
 
-# 构建生产版本
+# Production build
 pnpm build
 
-# 预览生产构建
+# Preview production build
 pnpm preview
 
-# 代码检查和修复
+# Lint & type check
 pnpm lint
+npx tsc --noEmit
 ```
 
-## 项目结构
+## Architecture Notes
 
-```
-src/
-├── components/    # 公共组件
-├── pages/         # 页面组件
-├── router/        # 路由配置
-├── hooks/         # 自定义Hooks
-├── utils/         # 工具函数
-└── main.tsx       # 应用入口
-```
-
-## 设计原则
-
-- 完全内聚，不引用 `common` 目录下的代码
-- 使用 TypeScript 进行类型检查
-- 遵循 ESLint 和 Prettier 代码规范
-
-## 开发规范
-
-- 使用 HeroUI 组件库提供的组件
-- 遵循统一的代码风格
-- 组件使用 JSDoc 注释说明功能
+- **Strictly Self-Contained** — Never imports from `common/` or other services under `applications/`.
+- Communicates exclusively with `webui-backend` over HTTP/REST and SSE.
+- Mirrors user filters, active views, and search parameters into URL state for shareable, reload-safe navigation.

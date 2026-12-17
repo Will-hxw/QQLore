@@ -1,7 +1,7 @@
 {
   "name": "QQLore",
   "version": "1.0.0",
-  "description": "",
+  "description": "Agentic retrieval and three-tier knowledge synthesis engine for instant messaging — combining hybrid BM25/BGE-M3 recall, LangGraph corrective reasoning, and traceable summaries.",
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -19,8 +19,31 @@
     "linecount": "node scripts/countLines.mjs",
     "prepare": "husky"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "agentic-rag",
+    "ai-agent",
+    "langgraph",
+    "rag",
+    "bge-m3",
+    "hybrid-search",
+    "corrective-rag",
+    "knowledge-graph",
+    "instant-messaging",
+    "typescript",
+    "postgresql",
+    "qdrant",
+    "sqlite-vec",
+    "react"
+  ],
+  "author": "QQLore Contributors",
+  "homepage": "https://github.com/Will-hxw/QQLore#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Will-hxw/QQLore.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Will-hxw/QQLore/issues"
+  },
   "license": "MIT",
   "packageManager": "pnpm@10.15.0",
   "pnpm": {

@@ -1,50 +1,44 @@
-# Preprocessing Service
+# `@qqlore/preprocessing` — Context Formatting & Session Slicing Service
 
-数据预处理服务，对原始聊天消息进行清洗和分割。
+Preprocessing microservice that transforms raw, fragmented instant-messaging rows into immutable, context-rich event sessions ready for structured topic distillation.
 
-## 功能特性
+## Responsibilities
 
-- **消息格式化**：将原始消息转换为标准格式
-- **消息分割**：将连续消息分割成适合处理的数据块
-  - **累积分割器**（AccumulativeSplitter）：按消息数量累积分割
-  - **超时分割器**（TimeoutSplitter）：按时间间隔分割
+- **Stateful Session Slicing** — Groups chronologically ordered messages into stable `sessionId` boundaries using per-group configurable strategies:
+    - **`AccumulativeSplitter`** — Accumulates messages up to a configurable character or message count budget (`charCount` / `messageCount`), persisting open session capacity in **LevelDB** across incremental runs.
+    - **`TimeoutSplitter`** — Opens a new session whenever the inter-message gap strictly exceeds a configured inactivity threshold (default 30 minutes).
+- **Sealed-Session Immutability** — Never appends new messages to a `sessionId` that has already entered the summarization lifecycle, preserving stable lineage for topics, embeddings, and report citations.
+- **Contextual Message Formatting** — Builds `preProcessedContent` by combining sender identity, resolved reply-chain context (`quotedMsgId` or fallback payload), message body, and OCR/Vision or ASR text descriptions.
+- **Incremental & Historical Backfill** — Processes both the active sliding window and configurable batches of unprocessed historical messages.
 
-## 项目结构
+## Directory Structure
 
-```
+```text
 src/
-├── di/               # 依赖注入容器
-├── splitters/        # 消息分割器实现
-│   ├── contracts/    # 分割器接口定义
+├── di/                    # TSyringe dependency injection setup
+├── splitters/
+│   ├── contracts/         # Session splitter interfaces
 │   ├── AccumulativeSplitter.ts
 │   └── TimeoutSplitter.ts
-├── tasks/            # 预处理任务
-├── formatMsg.ts      # 消息格式化工具
-└── index.ts          # 主入口
+├── tasks/                 # Agenda preprocessing workers (PreprocessTask)
+├── formatMsg.ts           # Context-aware message formatter
+└── index.ts               # Service entry point
 ```
 
-## 分割器说明
-
-### AccumulativeSplitter（累积分割器）
-
-按照预设的消息数量进行分割，例如每100条消息为一个数据块。
-
-### TimeoutSplitter（超时分割器）
-
-按照时间间隔进行分割，当消息间隔超过设定阈值时进行分割。
-
-## 开发命令
+## Development Commands
 
 ```bash
-# 构建
+# Build
 pnpm run build
 
-# 开发运行
+# Run in development mode
 pnpm run dev
+
+# Type check
+npx tsc --noEmit
 ```
 
-## 依赖说明
+## Architecture Notes
 
-- 本项目依赖 `common` 目录下的公共代码
-- 需要通过 tsyringe 进行依赖注入
-- 输出标准化的数据格式供下游服务使用
+- Depends on `common/` for shared database access, configuration, and Agenda job definitions via `TSyringe`.
+- See the root [README](../../README.md) and [Technical Whitepaper](../../docs/QQLore核心技术架构与数据流.md) for mathematical definitions of both splitters.

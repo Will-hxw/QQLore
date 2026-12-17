@@ -1,0 +1,46 @@
+name: Feature Request
+description: Propose a new capability, retrieval improvement, or architectural enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We welcome proposals that improve retrieval accuracy, agent reasoning, connector extensibility, or developer ergonomics.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Retrieval & Ranking Pipeline (Hybrid Recall / Reranking / Context)
+        - Agentic Reasoning & Tools (LangGraph / Corrective Retrieval)
+        - Data Providers & Connectors (QQNT / Other IM Platforms)
+        - Storage & Indexing (PostgreSQL / Qdrant / SQLite)
+        - Briefings, Scoring & Analytics
+        - WebUI & Visualization
+        - DevEx / Docker / CI
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem or limitation does this feature solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired design, API/schema changes, or user workflow.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Any alternative approaches or trade-offs you evaluated.

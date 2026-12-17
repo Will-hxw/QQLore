@@ -1,0 +1,77 @@
+name: Bug Report
+description: Report a reproducible bug or unexpected behavior in QQLore
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please search existing issues first and ensure you strip all API keys, database decryption keys, and private chat content from logs before submitting.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Service / Component
+      options:
+        - ai-model (RAG / Agent / Summarization / Embeddings)
+        - data-provider (QQNT Ingestion / VFS / Protobuf)
+        - preprocessing (Session Splitters / Formatting)
+        - orchestrator (Pipeline & Report Scheduler)
+        - webui-backend (REST / SSE / Config API)
+        - webui-frontend (React SPA)
+        - webui-forwarder / db-cli
+        - common (Shared DB / Config / RPC)
+        - Docker / Deployment
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal steps to reproduce the behavior.
+      placeholder: |
+        1. Configure ...
+        2. Run `pnpm dev:all` ...
+        3. Trigger ...
+        4. Observe error ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Provide your runtime environment details.
+      placeholder: |
+        - OS: (e.g., Windows 11 x86_64 / macOS 15 ARM64 / Ubuntu 24.04)
+        - Node.js: (output of `node -v`)
+        - pnpm: (output of `pnpm -v`)
+        - Deployment mode: (Local pnpm / Docker Compose)
+        - LLM & Embedding model: (e.g., OpenAI / DeepSeek + Ollama bge-m3)
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs (Redacted)
+      description: Paste relevant stack traces or logs with all credentials and personal identifiers removed.
+      render: text
