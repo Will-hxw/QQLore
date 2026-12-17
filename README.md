@@ -18,13 +18,14 @@
   <a href="#knowledge-pipeline">Knowledge Pipeline</a> &nbsp;&middot;&nbsp;
   <a href="#docker-deployment">Docker</a> &nbsp;&middot;&nbsp;
   <a href="#api-reference">API</a> &nbsp;&middot;&nbsp;
-  <a href="./docs/QQLore核心技术架构与数据流.md">Whitepaper (ZH)</a> &nbsp;&middot;&nbsp;
+  <a href="./docs/README.md">Docs</a> &nbsp;&middot;&nbsp;
+  <a href="./docs/ROADMAP.md">Roadmap</a> &nbsp;&middot;&nbsp;
   <a href="#contributing">Contributing</a>
 </p>
 
 <p>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0969da?style=flat" alt="License: MIT" /></a>
-  <a href="./package.json"><img src="https://img.shields.io/badge/version-1.0.0-2563eb?style=flat" alt="Version: 1.0.0" /></a>
+  <a href="https://github.com/Will-hxw/QQLore/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/version-1.0.0-2563eb?style=flat" alt="Version: 1.0.0" /></a>
   <a href="./.nvmrc"><img src="https://img.shields.io/badge/node-%3E%3D20.0.0-334155?style=flat" alt="Node.js >= 20.0.0" /></a>
   <img src="https://img.shields.io/badge/platform-Windows%20x86__64%20%7C%20macOS%20ARM64%20%7C%20Docker-334155?style=flat" alt="Platform Support" />
   <img src="https://img.shields.io/badge/stack-TypeScript%20%C2%B7%20LangGraph%20%C2%B7%20BGE--M3-4f46e5?style=flat" alt="Stack: TypeScript, LangGraph, BGE-M3" />
@@ -602,7 +603,7 @@ Contributions, architectural discussions, and pull requests are welcome! Please 
 4. Commit using [Conventional Commits](https://www.conventionalcommits.org/): `git commit -m "feat(scope): concise summary"`
 5. Push your branch and open a Pull Request.
 
-See the [Technical Architecture & Dataflow Whitepaper (ZH)](./docs/QQLore核心技术架构与数据流.md) for a comprehensive deep dive into QQLore's data model, state machines, and retrieval internals.
+Explore the [Documentation Hub](./docs/README.md), [Public Roadmap](./docs/ROADMAP.md), [Changelog](./CHANGELOG.md), and [Technical Architecture & Dataflow Whitepaper (ZH)](./docs/QQLore核心技术架构与数据流.md) for deeper context on QQLore's data model, state machines, and upcoming milestones.
 
 ---
 

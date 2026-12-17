@@ -18,13 +18,14 @@
   <a href="#三级知识体系与离线流水线">知识流水线</a> &nbsp;&middot;&nbsp;
   <a href="#docker-部署">Docker 部署</a> &nbsp;&middot;&nbsp;
   <a href="#api-参考">API 参考</a> &nbsp;&middot;&nbsp;
-  <a href="./docs/QQLore核心技术架构与数据流.md">技术白皮书</a> &nbsp;&middot;&nbsp;
+  <a href="./docs/README.md">文档中心</a> &nbsp;&middot;&nbsp;
+  <a href="./docs/ROADMAP.md">路线图</a> &nbsp;&middot;&nbsp;
   <a href="#贡献指南">贡献指南</a>
 </p>
 
 <p>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0969da?style=flat" alt="License: MIT" /></a>
-  <a href="./package.json"><img src="https://img.shields.io/badge/version-1.0.0-2563eb?style=flat" alt="Version: 1.0.0" /></a>
+  <a href="https://github.com/Will-hxw/QQLore/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/version-1.0.0-2563eb?style=flat" alt="Version: 1.0.0" /></a>
   <a href="./.nvmrc"><img src="https://img.shields.io/badge/node-%3E%3D20.0.0-334155?style=flat" alt="Node.js >= 20.0.0" /></a>
   <img src="https://img.shields.io/badge/platform-Windows%20x86__64%20%7C%20macOS%20ARM64%20%7C%20Docker-334155?style=flat" alt="Platform Support" />
   <img src="https://img.shields.io/badge/stack-TypeScript%20%C2%B7%20LangGraph%20%C2%B7%20BGE--M3-4f46e5?style=flat" alt="Stack: TypeScript, LangGraph, BGE-M3" />
@@ -242,7 +243,7 @@ docker exec -it QQLore-ollama ollama pull bge-m3
 
 - **安全披露与边界**：请阅读 [`SECURITY.md`](./SECURITY.md)，安全漏洞请通过 GitHub Security Advisories 私密提交。
 - **参与贡献**：请阅读 [`CONTRIBUTING.md`](./CONTRIBUTING.md) 与 [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)，遵循 Conventional Commits 与 monorepo 根目录 `pnpm install` 规范。
-- **深入架构细节**：阅读源码级白皮书 [`docs/QQLore核心技术架构与数据流.md`](./docs/QQLore核心技术架构与数据流.md)。
+- **深入架构与规划**：阅读 [文档中心](./docs/README.md)、[公开路线图](./docs/ROADMAP.md)、[更新日志](./CHANGELOG.md) 以及源码级白皮书 [`docs/QQLore核心技术架构与数据流.md`](./docs/QQLore核心技术架构与数据流.md)。
 
 ---
 
