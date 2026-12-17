@@ -40,12 +40,3 @@ export function registerTaskHandlers(): void {
 export function getProvideDataTaskHandler(): ProvideDataTaskHandler {
     return container.resolve<ProvideDataTaskHandler>(DATA_PROVIDER_TOKENS.ProvideDataTaskHandler);
 }
-
-/**
- * 获取容器实例
- */
-export function getContainer() {
-    return container;
-}
-
-export { container };

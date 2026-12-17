@@ -66,5 +66,3 @@ export class TopicFavoriteStatusManager {
         await this.store.dispose();
     }
 }
-
-export default TopicFavoriteStatusManager;

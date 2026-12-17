@@ -110,38 +110,6 @@ export class VectorDBManagerService extends Disposable {
     // ========== 写入操作 ==========
 
     /**
-     * 存储单个 topic 的嵌入向量
-     * 如果 topicId 已存在，会先删除旧向量再插入新向量，避免产生孤儿记录
-     * @param topicId 话题ID（主键）
-     * @param embedding 向量数据
-     */
-    public storeEmbedding(topicId: string, embedding: Float32Array): void {
-        this._assertValidEmbedding(topicId, embedding);
-
-        // 使用事务确保原子性
-        const transaction = this.db!.transaction(() => {
-            // 1. 如果 topicId 已存在，先删除旧向量，避免产生孤儿记录
-            this._doDeleteEmbedding(topicId);
-
-            // 2. 插入向量到 vec_topics，获取 rowid
-            const insertVec = this.db!.prepare(`
-                INSERT INTO vec_topics (embedding) VALUES (?)
-            `);
-            const result = insertVec.run(embedding);
-            const vectorRowid = result.lastInsertRowid;
-
-            // 3. 插入映射关系到 topic_vector_mapping
-            const insertMapping = this.db!.prepare(`
-                INSERT INTO topic_vector_mapping (topic_id, vector_rowid) VALUES (?, ?)
-            `);
-
-            insertMapping.run(topicId, vectorRowid);
-        });
-
-        transaction();
-    }
-
-    /**
      * 批量存储嵌入向量
      * 如果 topicId 已存在，会先删除旧向量再插入新向量，避免产生孤儿记录
      * @param items 包含 topicId 和 embedding 的数组
@@ -177,51 +145,6 @@ export class VectorDBManagerService extends Disposable {
     }
 
     // ========== 删除操作 ==========
-
-    /**
-     * 删除单个 topicId 的嵌入向量
-     * @param topicId 话题ID
-     * @throws 如果 topicId 不存在，抛出错误
-     */
-    public deleteEmbedding(topicId: string): void {
-        if (!this.hasEmbedding(topicId)) {
-            throw new Error(`向量不存在：topicId = ${topicId}`);
-        }
-
-        const transaction = this.db!.transaction(() => {
-            this._doDeleteEmbedding(topicId);
-        });
-
-        transaction();
-        this.LOGGER.info(`已删除向量：topicId = ${topicId}`);
-    }
-
-    /**
-     * 批量删除嵌入向量
-     * @param topicIds 话题ID数组
-     * @throws 如果任一 topicId 不存在，抛出错误（不会执行任何删除操作）
-     */
-    public deleteEmbeddings(topicIds: string[]): void {
-        if (topicIds.length === 0) {
-            return;
-        }
-
-        // 先检查所有 topicId 是否都存在
-        const missingTopicIds = this.filterWithoutEmbedding(topicIds);
-
-        if (missingTopicIds.length > 0) {
-            throw new Error(`向量不存在：topicId = ${missingTopicIds.join(", ")}`);
-        }
-
-        const transaction = this.db!.transaction(() => {
-            for (const topicId of topicIds) {
-                this._doDeleteEmbedding(topicId);
-            }
-        });
-
-        transaction();
-        this.LOGGER.info(`批量删除完成，共 ${topicIds.length} 条向量`);
-    }
 
     /**
      * 批量删除嵌入向量，不存在的 topicId 会被忽略。
@@ -296,20 +219,6 @@ export class VectorDBManagerService extends Disposable {
     }
 
     // ========== 查询操作 ==========
-
-    /**
-     * 检查 topicId 是否已有嵌入向量
-     * @param topicId 话题ID
-     * @returns boolean
-     */
-    public hasEmbedding(topicId: string): boolean {
-        const stmt = this.db!.prepare(`
-            SELECT 1 FROM topic_vector_mapping WHERE topic_id = ?
-        `);
-        const result = stmt.get(topicId);
-
-        return result !== undefined;
-    }
 
     /**
      * 过滤出未生成嵌入的 topicId 列表

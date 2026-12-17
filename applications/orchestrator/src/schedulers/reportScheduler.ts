@@ -21,7 +21,7 @@ function parseTimeStr(timeStr: string): { hour: number; minute: number } {
  * @param triggerTime 触发时间
  * @param halfDailyTimes 半日报触发时间配置
  */
-export function calculateHalfDailyTimeRange(
+function calculateHalfDailyTimeRange(
     triggerTime: Date,
     halfDailyTimes: string[]
 ): { timeStart: number; timeEnd: number } {

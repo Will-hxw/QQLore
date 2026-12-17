@@ -15,43 +15,31 @@ const LOGGER = Logger.withTag("SystemMonitorService");
 
 @injectable()
 export class SystemMonitorService {
-    private statsHistory: SystemStats[] = [];
+    private latestStats: SystemStats | null = null;
     private readonly COLLECTION_INTERVAL_MS = 1000;
-    private readonly MAX_HISTORY_LENGTH = 300; // 5分钟 * 60秒
     private readonly RUNTIME_STATS_CACHE_MS = 60 * 1000;
     private runtimeStatsCache: { value: SystemRuntimeStats; expiresAt: number } | null = null;
-    private collectionInterval: NodeJS.Timeout | null = null;
-    private LOGGER = Logger.withTag("SystemMonitorService");
 
-    constructor(@inject(TOKENS.RAGClient) private ragClient: RAGClient) {
-        this.startCollection();
+    public constructor(@inject(TOKENS.RAGClient) private ragClient: RAGClient) {
+        this._startCollection();
     }
 
     public getLatestStats(): SystemStats | null {
-        return this.statsHistory.length > 0 ? this.statsHistory[this.statsHistory.length - 1] : null;
+        return this.latestStats;
     }
 
-    public getStatsHistory(): SystemStats[] {
-        return [...this.statsHistory];
-    }
-
-    private startCollection() {
-        this.collectionInterval = setInterval(async () => {
+    private _startCollection(): void {
+        setInterval(async () => {
             try {
-                const stats = await this.collectStats();
-
-                this.statsHistory.push(stats);
-                if (this.statsHistory.length > this.MAX_HISTORY_LENGTH) {
-                    this.statsHistory.shift();
-                }
+                this.latestStats = await this._collectStats();
             } catch (error) {
                 LOGGER.error(`Failed to collect system stats: ${error}`);
             }
-        }, this.COLLECTION_INTERVAL_MS);
-        this.LOGGER.info("系统信息收集服务已启动");
+        }, this.COLLECTION_INTERVAL_MS).unref();
+        LOGGER.info("系统信息收集服务已启动");
     }
 
-    private async collectStats(): Promise<SystemStats> {
+    private async _collectStats(): Promise<SystemStats> {
         const config = await ConfigManagerService.getCurrentConfig();
         const timestamp = Date.now();
 

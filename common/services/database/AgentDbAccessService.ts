@@ -116,29 +116,6 @@ export class AgentDbAccessService extends Disposable {
     }
 
     /**
-     * 获取所有对话（按更新时间倒序）
-     * @param sessionId 可选的会话 ID 过滤
-     * @param limit 返回数量限制
-     * @returns 对话列表
-     */
-    public async getAllConversations(sessionId?: string, limit: number = 100): Promise<AgentConversation[]> {
-        let sql = `SELECT * FROM agent_conversations`;
-        const params: any[] = [];
-
-        if (sessionId) {
-            sql += ` WHERE session_id = ?`;
-            params.push(sessionId);
-        }
-
-        sql += ` ORDER BY updated_at DESC LIMIT ?`;
-        params.push(limit);
-
-        const rows = await this.db.all<AgentConversationRow>(sql, params);
-
-        return rows.map(row => this._mapConversationRow(row));
-    }
-
-    /**
      * 获取对话分页（按更新时间倒序）
      * @param sessionId 可选的会话 ID 过滤
      * @param beforeUpdatedAt 分页游标：返回 updated_at < beforeUpdatedAt 的数据
@@ -244,20 +221,6 @@ export class AgentDbAccessService extends Disposable {
     }
 
     /**
-     * 获取对话的所有消息（按时间正序）
-     * @param conversationId 对话 ID
-     * @returns 消息列表
-     */
-    public async getMessagesByConversationId(conversationId: string): Promise<AgentMessage[]> {
-        const rows = await this.db.all<AgentMessageRow>(
-            `SELECT * FROM agent_messages WHERE conversation_id = ? ORDER BY timestamp ASC`,
-            [conversationId]
-        );
-
-        return rows.map(row => this._mapMessageRow(row));
-    }
-
-    /**
      * 获取消息分页（按时间倒序取 limit 条，再翻转为正序返回，便于前端渲染）
      * @param conversationId 对话 ID
      * @param beforeTimestamp 分页游标：返回 timestamp < beforeTimestamp 的数据
@@ -283,29 +246,6 @@ export class AgentDbAccessService extends Disposable {
 
         // 返回正序，方便 UI 直接 append
         return rows.reverse().map(row => this._mapMessageRow(row));
-    }
-
-    /**
-     * 删除消息
-     * @param id 消息 ID
-     */
-    public async deleteMessage(id: string): Promise<void> {
-        await this.db.run(`DELETE FROM agent_messages WHERE id = ?`, [id]);
-        this.LOGGER.info(`删除消息: ${id}`);
-    }
-
-    /**
-     * 获取对话的消息数量
-     * @param conversationId 对话 ID
-     * @returns 消息数量
-     */
-    public async getMessageCount(conversationId: string): Promise<number> {
-        const result = await this.db.get<{ count: number }>(
-            `SELECT COUNT(*) as count FROM agent_messages WHERE conversation_id = ?`,
-            [conversationId]
-        );
-
-        return result?.count || 0;
     }
 
     private _mapConversationRow(row: AgentConversationRow): AgentConversation {

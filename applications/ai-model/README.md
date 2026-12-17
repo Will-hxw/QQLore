@@ -53,4 +53,4 @@ npx tsc --noEmit
 
 - Consumes shared contracts, configuration, and DB access services from `common/` via `TSyringe`.
 - Never run `pnpm install` inside this directory; manage dependencies from the monorepo root.
-- See the root [README](../../README.md) and [Technical Whitepaper](../../docs/QQLore核心技术架构与数据流.md) for full system context.
+- See the root [README](../../README.md) and [Documentation Hub](../../docs/README.md) for full system context.

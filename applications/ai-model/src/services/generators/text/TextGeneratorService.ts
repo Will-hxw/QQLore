@@ -88,7 +88,7 @@ function normalizeToolCallForReasoning(toolCall: unknown): Record<string, unknow
     };
 }
 
-export function createAssistantMessageReasoningKey(payload: AssistantReasoningMessagePayload): string {
+function createAssistantMessageReasoningKey(payload: AssistantReasoningMessagePayload): string {
     const toolCalls = Array.isArray(payload.tool_calls)
         ? payload.tool_calls.map(toolCall => normalizeToolCallForReasoning(toolCall))
         : [];
@@ -396,34 +396,10 @@ export class TextGeneratorService extends Disposable {
     }
 
     /**
-     * 生成文本
+     * 生成文本。内部使用 langchain 的流式特性并返回完整聚合结果。
      * @param modelName 模型名称
      * @param input 用户输入
      * @returns 生成的文本
-     */
-    private async doGenerateText(modelName: string, input: string): Promise<string> {
-        try {
-            await this.useModel(modelName);
-            if (!this.activeModel) {
-                throw ErrorReasons.UNINITIALIZED_ERROR;
-            }
-
-            const response = await this.activeModel.invoke([{ role: "user", content: input }]);
-
-            return response.content as string;
-        } catch (error) {
-            this.LOGGER.warning(
-                `模型 ${modelName} 单次文本生成失败，错误信息为：${this._formatUnknownError(error)}`
-            );
-            throw error;
-        }
-    }
-
-    /**
-     * 生成文本。内部使用langchain的流式特性，但是对外的行为和doGenerateText一致。
-     * @param modelName 模型名称
-     * @param input 用户输入
-     * @returns 生成的文本流
      */
     private async doGenerateTextStream(modelName: string, input: string): Promise<string> {
         let fullContent = "";
@@ -1048,24 +1024,6 @@ export class TextGeneratorService extends Disposable {
             selectedModelName,
             content: resultStr
         };
-    }
-
-    /**
-     * 获取指定模型的 ChatOpenAI 实例（用于高级场景，如 Agent 的 Function Calling）
-     * @param modelName 模型名称
-     * @param temperature 温度参数（可选）
-     * @param maxTokens 最大 token 数（可选）
-     * @returns ChatOpenAI 实例
-     */
-    public async getChatModel(modelName: string, temperature?: number, maxTokens?: number): Promise<ChatOpenAI> {
-        const config = await this.configManagerService.getCurrentConfig();
-
-        // 创建新的 ChatOpenAI 实例（不缓存，因为参数可能不同）
-        const chatModel = new ChatOpenAI(this._buildChatOpenAIOptions(config, modelName, temperature, maxTokens));
-
-        this.LOGGER.info(`为 Agent 场景创建独立的 ChatOpenAI 实例: ${modelName}`);
-
-        return chatModel;
     }
 
     /**

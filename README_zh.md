@@ -243,7 +243,7 @@ docker exec -it QQLore-ollama ollama pull bge-m3
 
 - **安全披露与边界**：请阅读 [`SECURITY.md`](./SECURITY.md)，安全漏洞请通过 GitHub Security Advisories 私密提交。
 - **参与贡献**：请阅读 [`CONTRIBUTING.md`](./CONTRIBUTING.md) 与 [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)，遵循 Conventional Commits 与 monorepo 根目录 `pnpm install` 规范。
-- **深入架构与规划**：阅读 [文档中心](./docs/README.md)、[公开路线图](./docs/ROADMAP.md)、[更新日志](./CHANGELOG.md) 以及源码级白皮书 [`docs/QQLore核心技术架构与数据流.md`](./docs/QQLore核心技术架构与数据流.md)。
+- **深入文档与规划**：阅读 [文档中心](./docs/README.md)、[公开路线图](./docs/ROADMAP.md) 与 [更新日志](./CHANGELOG.md)。
 
 ---
 

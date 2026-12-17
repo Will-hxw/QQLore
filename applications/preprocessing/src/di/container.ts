@@ -74,12 +74,3 @@ export function registerTaskHandlers(): void {
 export function getPreprocessTaskHandler(): PreprocessTaskHandler {
     return container.resolve<PreprocessTaskHandler>(PREPROCESSING_TOKENS.PreprocessTaskHandler);
 }
-
-/**
- * 获取容器实例
- */
-export function getContainer() {
-    return container;
-}
-
-export { container };

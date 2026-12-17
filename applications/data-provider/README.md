@@ -26,8 +26,10 @@ src/
 │   ├── contracts/         # Unified IIMProvider interface
 │   └── QQProvider/        # QQNT database reader & recursive Protobuf parsers
 │       ├── @types/
-│       ├── docs/
-│       └── parsers/
+│       ├── contracts/
+│       ├── formatters/
+│       ├── parsers/
+│       └── policies/
 └── tasks/                 # Agenda ingestion jobs (ProvideDataTask)
 ```
 

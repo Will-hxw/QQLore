@@ -6,13 +6,8 @@ import { container } from "tsyringe";
 import {
     registerConfigManagerService,
     registerCommonDBService,
-    registerEmailService,
-    registerDbAccessServices
+    registerEmailService
 } from "@root/common/di/container";
-import { AgcDbAccessService } from "@root/common/services/database/AgcDbAccessService";
-import { ImDbAccessService } from "@root/common/services/database/ImDbAccessService";
-import { InterestScoreDbAccessService } from "@root/common/services/database/InterestScoreDbAccessService";
-import { ReportDbAccessService } from "@root/common/services/database/ReportDbAccessService";
 
 import { TopicFavoriteStatusManager } from "../repositories/TopicFavoriteStatusManager";
 import { TopicReadStatusManager } from "../repositories/TopicReadStatusManager";
@@ -33,7 +28,6 @@ import { RagChatHistoryService } from "../services/RagChatHistoryService";
 import { ReportService } from "../services/ReportService";
 import { SystemMonitorService } from "../services/SystemMonitorService";
 import { AgentService } from "../services/AgentService";
-import { LogsService } from "../services/LogsService";
 import { SetupStatusService } from "../services/SetupStatusService";
 import { DigestCoverageDiagnosisService } from "../services/DigestCoverageDiagnosisService";
 import { MediaProcessingDiagnosisService } from "../services/MediaProcessingDiagnosisService";
@@ -52,28 +46,9 @@ import { RagChatHistoryController } from "../controllers/RagChatHistoryControlle
 import { ReportController } from "../controllers/ReportController";
 import { SystemMonitorController } from "../controllers/SystemMonitorController";
 import { AgentController } from "../controllers/AgentController";
-import { LogsController } from "../controllers/LogsController";
 import { SetupStatusController } from "../controllers/SetupStatusController";
 
 import { TOKENS } from "./tokens";
-
-/**
- * 注册所有 DBManager 实例
- * 使用公共的 registerDbAccessServices 函数进行注册
- */
-export function registerDBManagers(
-    agcDbAccessService: AgcDbAccessService,
-    imDbAccessService: ImDbAccessService,
-    interestScoreDbAccessService: InterestScoreDbAccessService,
-    reportDbAccessService: ReportDbAccessService
-): void {
-    registerDbAccessServices({
-        agcDbAccessService,
-        imDbAccessService,
-        interestScoreDbAccessService,
-        reportDbAccessService
-    });
-}
 
 /**
  * 注册 Status Managers
@@ -125,7 +100,6 @@ export function registerServices(): void {
     container.registerSingleton(TOKENS.ReportService, ReportService);
     container.registerSingleton(TOKENS.SystemMonitorService, SystemMonitorService);
     container.registerSingleton(TOKENS.AgentService, AgentService);
-    container.registerSingleton(TOKENS.LogsService, LogsService);
     container.registerSingleton(TOKENS.SetupStatusService, SetupStatusService);
     container.registerSingleton(TOKENS.DigestCoverageDiagnosisService, DigestCoverageDiagnosisService);
     container.registerSingleton(TOKENS.MediaProcessingDiagnosisService, MediaProcessingDiagnosisService);
@@ -151,7 +125,6 @@ export function registerControllers(): void {
     container.registerSingleton(TOKENS.ReportController, ReportController);
     container.registerSingleton(TOKENS.SystemMonitorController, SystemMonitorController);
     container.registerSingleton(TOKENS.AgentController, AgentController);
-    container.registerSingleton(TOKENS.LogsController, LogsController);
     container.registerSingleton(TOKENS.SetupStatusController, SetupStatusController);
 }
 
@@ -164,11 +137,4 @@ export function registerConfigPanelDependencies(): void {
     container.registerSingleton(TOKENS.ConfigController, ConfigController);
 }
 
-/**
- * 获取容器实例
- */
-export function getContainer() {
-    return container;
-}
-
-export { container, registerConfigManagerService, registerCommonDBService };
+export { registerConfigManagerService, registerCommonDBService };

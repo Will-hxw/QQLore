@@ -46,19 +46,6 @@ export const isSensitiveField = (path: string): boolean => {
 };
 
 /**
- * 深度获取对象值
- */
-export const getNestedValue = (obj: Record<string, unknown>, path: string): unknown => {
-    return path.split(".").reduce((acc: unknown, key) => {
-        if (acc && typeof acc === "object") {
-            return (acc as Record<string, unknown>)[key];
-        }
-
-        return undefined;
-    }, obj);
-};
-
-/**
  * 深度设置对象值
  */
 export const setNestedValue = (obj: Record<string, unknown>, path: string, value: unknown): Record<string, unknown> => {
@@ -313,23 +300,6 @@ export const collectAllExpandablePaths = (schema: JsonSchema, basePath: string, 
                 }
             }
         }
-    }
-
-    return paths;
-};
-
-/**
- * 获取路径的所有父路径
- * 例如：'ai.models.gpt4' -> ['ai', 'ai.models', 'ai.models.gpt4']
- */
-export const getParentPaths = (path: string): string[] => {
-    const segments = path.split(".");
-    const paths: string[] = [];
-    let current = "";
-
-    for (const segment of segments) {
-        current = current ? `${current}.${segment}` : segment;
-        paths.push(current);
     }
 
     return paths;

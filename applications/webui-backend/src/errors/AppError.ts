@@ -18,16 +18,6 @@ export class AppError extends Error {
 }
 
 /**
- * 参数验证错误 (400)
- */
-export class ValidationError extends AppError {
-    constructor(message: string) {
-        super(message, 400);
-        Object.setPrototypeOf(this, ValidationError.prototype);
-    }
-}
-
-/**
  * 资源未找到错误 (404)
  */
 export class NotFoundError extends AppError {

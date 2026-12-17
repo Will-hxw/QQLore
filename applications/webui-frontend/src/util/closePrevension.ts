@@ -13,10 +13,3 @@ export function preventPageClose() {
         isPrevented = true;
     }
 }
-
-export function allowPageClose() {
-    if (isPrevented) {
-        window.removeEventListener("beforeunload", handler);
-        isPrevented = false;
-    }
-}

@@ -24,43 +24,12 @@ class ConsoleInputService extends Disposable {
         });
     }
 
-    /**
-     * 异步读取用户输入，并自动处理逗号分隔符
-     * @param prompt 展示给用户的输入提示信息
-     * @returns 返回处理后的字符串数组，自动去除首尾空格和空值
-     */
-    public async readEntireLineInputDividedByComma(prompt: string): Promise<string[]> {
-        // 通过Promise封装readline.question方法实现异步输入
-        const input: string = await new Promise(resolve => {
-            this.rl.question(prompt, answer => resolve(answer));
-        });
-
-        // 处理逗号分隔逻辑：分割（TODO：也要考虑中文逗号）、去除首尾空格、过滤空字符串
-        return input
-            .split(new RegExp("[,，]", "g"))
-            .map(item => item.trim())
-            .filter(item => item.length > 0);
-    }
-
     public async readEntireLine(prompt: string): Promise<string> {
         const input: string = await new Promise(resolve => {
             this.rl.question(prompt, answer => resolve(answer));
         });
 
         return input;
-    }
-
-    /**
-     * 读取用户输入的数字
-     * @param prompt 展示给用户的输入提示信息
-     * @returns 返回数字类型的输入
-     */
-    public async readInputNumber(prompt: string): Promise<number> {
-        const input: string = await new Promise(resolve => {
-            this.rl.question(prompt, answer => resolve(answer));
-        });
-
-        return Number(input);
     }
 
     /**

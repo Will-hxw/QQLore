@@ -8,7 +8,7 @@ export const setupGracefulShutdown = (server: WebUILocalServer): void => {
     process.on("SIGINT", () => gracefulShutdown(server));
 };
 
-export const gracefulShutdown = async (server: WebUILocalServer): Promise<void> => {
+const gracefulShutdown = async (server: WebUILocalServer): Promise<void> => {
     LOGGER.warning("收到SIGINT信号，正在关闭服务...");
 
     await server.closeDatabases();

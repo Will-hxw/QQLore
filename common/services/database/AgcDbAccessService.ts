@@ -327,34 +327,6 @@ export class AgcDbAccessService extends Disposable {
     }
 
     /**
-     * 存储一个摘要结果
-     * @param result 摘要结果
-     */
-    public async storeAIDigestResult(result: AIDigestResult) {
-        // to fix
-        await this.db.run(
-            `INSERT INTO ai_digest_results (topicId, sessionId, topic, contributors, detail, modelName, updateTime) VALUES (?,?,?,?,?,?,?)
-            ON CONFLICT(topicId) DO UPDATE SET
-                sessionId = excluded.sessionId,
-                topic = excluded.topic,
-                contributors = excluded.contributors,
-                detail = excluded.detail,
-                modelName = excluded.modelName,
-                updateTime = excluded.updateTime
-            `,
-            [
-                result.topicId,
-                result.sessionId,
-                result.topic,
-                result.contributors,
-                result.detail,
-                result.modelName,
-                result.updateTime
-            ]
-        );
-    }
-
-    /**
      * 串行化写事务。共享同一 SQLite 连接的并发回调若各自 BEGIN IMMEDIATE，
      * 会触发 "cannot start a transaction within a transaction" 并丢失写入；
      * 通过 promise 链保证同一时刻只有一个写事务在执行。
@@ -393,30 +365,6 @@ export class AgcDbAccessService extends Disposable {
                 result.updateTime
             ]
         );
-    }
-
-    /**
-     * 存储多个摘要结果。
-     * 按 session 分组后走幂等提交，避免旧调用方继续追加重复话题。
-     * @param results 摘要结果
-     */
-    public async storeAIDigestResults(results: AIDigestResult[]): Promise<void> {
-        if (results.length === 0) {
-            return;
-        }
-
-        const sessionResults = new Map<string, AIDigestResult[]>();
-
-        for (const result of results) {
-            if (!sessionResults.has(result.sessionId)) {
-                sessionResults.set(result.sessionId, []);
-            }
-            sessionResults.get(result.sessionId)!.push(result);
-        }
-
-        for (const [sessionId, currentResults] of sessionResults) {
-            await this.commitSessionDigest(sessionId, currentResults);
-        }
     }
 
     /**

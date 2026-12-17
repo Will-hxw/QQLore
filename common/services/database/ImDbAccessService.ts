@@ -206,36 +206,6 @@ export class ImDbAccessService extends Disposable {
         await this._ensureChatMessageMediaColumns();
     }
 
-    public async storeRawChatMessage(msg: RawChatMessage) {
-        await this.db.run("BEGIN IMMEDIATE TRANSACTION");
-        try {
-            await this.db.run(
-                `INSERT INTO chat_messages (
-                    msgId, messageContent, groupId, timestamp, senderId, senderGroupNickname, senderNickname, quotedMsgId, quotedMsgContent
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(msgId) DO UPDATE SET
-                    quotedMsgId = COALESCE(excluded.quotedMsgId, chat_messages.quotedMsgId),
-                    quotedMsgContent = COALESCE(excluded.quotedMsgContent, chat_messages.quotedMsgContent)`,
-                [
-                    msg.msgId,
-                    msg.messageContent,
-                    msg.groupId,
-                    msg.timestamp,
-                    msg.senderId,
-                    msg.senderGroupNickname,
-                    msg.senderNickname,
-                    msg.quotedMsgId,
-                    msg.quotedMsgContent
-                ]
-            );
-            await this._storeRawChatMediaItems(msg.mediaItems || []);
-            await this.db.run("COMMIT");
-        } catch (err) {
-            await this.db.run("ROLLBACK");
-            throw err;
-        }
-    }
-
     public async storeRawChatMessages(messages: RawChatMessage[]) {
         if (messages.length === 0) return;
 
@@ -1083,29 +1053,6 @@ export class ImDbAccessService extends Disposable {
     }
 
     /**
-     * 获取指定群组在指定时间范围内的所有消息
-     * @param groupId 群组ID
-     * @param timeStart 起始时间戳
-     * @param timeEnd 结束时间戳
-     * @returns 消息列表 ！！！已经按照时间从早到晚排序
-     */
-    public async getRawChatMessagesByGroupIdAndTimeRange(
-        groupId: string,
-        timeStart: number,
-        timeEnd: number
-    ): Promise<RawChatMessage[]> {
-        const results = await this.db.all<RawChatMessage>(
-            `SELECT * FROM chat_messages WHERE groupId = ? AND (timestamp BETWEEN ? AND ?)`,
-            [groupId, timeStart, timeEnd]
-        );
-
-        // 按照时间从早到晚排序
-        results.sort((a, b) => a.timestamp - b.timestamp);
-
-        return results;
-    }
-
-    /**
      * 获取指定群组在指定时间范围内的所有消息，包含预处理后的消息
      * @param groupId 群组ID
      * @param timeStart 起始时间戳
@@ -1126,19 +1073,6 @@ export class ImDbAccessService extends Disposable {
         results.sort((a, b) => a.timestamp - b.timestamp);
 
         return results;
-    }
-
-    public async getSessionIdsByGroupIdAndTimeRange(
-        groupId: string,
-        timeStart: number,
-        timeEnd: number
-    ): Promise<string[]> {
-        const results = await this.db.all<{ sessionId: string }>(
-            `SELECT DISTINCT sessionId FROM chat_messages WHERE groupId =? AND (timestamp BETWEEN? AND?) AND sessionId IS NOT NULL`,
-            [groupId, timeStart, timeEnd]
-        );
-
-        return results.map(r => r.sessionId);
     }
 
     /**
@@ -1257,35 +1191,6 @@ export class ImDbAccessService extends Disposable {
                 timeEnd: duration?.timeEnd
             };
         });
-    }
-
-    /**
-     * 获取指定群组中尚未分配 sessionId 的消息统计。
-     * @param groupId 群组ID
-     * @returns 未处理消息的数量和时间范围
-     */
-    public async getUnprocessedMessageStatsByGroupId(groupId: string): Promise<MessageRangeStats | null> {
-        const result = await this.db.get<{
-            count: number;
-            timeStart: number | null;
-            timeEnd: number | null;
-        }>(
-            `SELECT COUNT(*) AS count, MIN(timestamp) AS timeStart, MAX(timestamp) AS timeEnd
-             FROM chat_messages
-             WHERE groupId = ? AND sessionId IS NULL`,
-            [groupId]
-        );
-
-        if (!result || result.count === 0 || result.timeStart === null || result.timeEnd === null) {
-            return null;
-        }
-
-        return {
-            groupId,
-            count: result.count,
-            timeStart: result.timeStart,
-            timeEnd: result.timeEnd
-        };
     }
 
     /**
@@ -1620,12 +1525,6 @@ export class ImDbAccessService extends Disposable {
         return dedupedArr;
     }
 
-    public async selectAllChatMessageMedia(): Promise<ChatMessageMedia[]> {
-        return await this.db.all<ChatMessageMedia>(
-            `SELECT * FROM chat_message_media ORDER BY timestamp ASC, msgId ASC, elementIndex ASC`
-        );
-    }
-
     /**
      * 分页读取 chat_messages，用于数据库迁移等需流式处理避免全量载入内存的场景。
      * 以主键 msgId 排序保证翻页稳定，无需再做去重（msgId 为主键）。
@@ -1701,15 +1600,6 @@ export class ImDbAccessService extends Disposable {
         }>(sql, params);
 
         return results;
-    }
-
-    public async storeProcessedChatMessage(message: ProcessedChatMessage) {
-        // 执行这个函数的时候，数据库内已经通过storeRawChatMessage函数存储了原始消息，这里只需要更新原记录中的sessionId和preProcessedContent字段即可
-        await this.db.run(`UPDATE chat_messages SET sessionId = ?, preProcessedContent = ? WHERE msgId = ?`, [
-            message.sessionId,
-            message.preProcessedContent,
-            message.msgId
-        ]);
     }
 
     public async storeProcessedChatMessages(messages: ProcessedChatMessage[]) {

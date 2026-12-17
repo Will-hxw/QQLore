@@ -18,14 +18,12 @@
     "dependencies": {
         "cors": "^2.8.5",
         "express": "^5.1.0",
-        "pidusage": "^4.0.1",
         "ws": "^8.18.0",
         "zod": "^3.25.76"
     },
     "devDependencies": {
         "@types/cors": "^2.8.19",
         "@types/express": "^5.0.3",
-        "@types/pidusage": "^2.0.5",
         "axios": "^1.13.2"
     }
 }

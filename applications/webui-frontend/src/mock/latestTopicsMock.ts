@@ -492,7 +492,7 @@ export const mockGetAIDigestResultByTopicId = async (
 /**
  * 模拟获取兴趣得分结果
  */
-export const mockGetInterestScoreResults = async (topicIds: string[]): Promise<ApiResponse<{ topicId: string; score: number | null }[]>> => {
+const mockGetInterestScoreResults = async (topicIds: string[]): Promise<ApiResponse<{ topicId: string; score: number | null }[]>> => {
     await delay(200 + Math.random() * 100);
 
     const result = topicIds.map(topicId => {

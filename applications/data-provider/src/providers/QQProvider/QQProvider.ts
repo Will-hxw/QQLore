@@ -32,8 +32,6 @@ import {
     RETAINED_QQ_MSG_TYPE_SQL_LIST
 } from "./policies/QQMessageTypePolicy";
 
-export type { QQSourceMessageCursor, QQSourceMessagePage } from "./contracts/QQSourceMessagePage";
-
 sqlite3.verbose();
 
 const QQ_SOURCE_MSG_ID_SQL_CHUNK_SIZE = 500;

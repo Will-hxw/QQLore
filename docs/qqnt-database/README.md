@@ -73,13 +73,13 @@
 
 | 文件 | 内容 |
 |:---|:---|
-| [01-数据库解密与修复](./01-数据库解密与修复.md) | 各平台数据库密钥获取、SQLCipher 解密、数据库修复方法 |
-| [02-nt_msg.db-核心聊天数据库](./02-nt_msg.db-核心聊天数据库.md) | `group_msg_table`、`c2c_msg_table` 列定义、枚举值（chatType / msgType / subMsgType / sendType / @状态） |
-| [03-Protobuf消息格式](./03-Protobuf消息格式.md) | 消息内容 Protobuf 字段结构、elementType 枚举、常见消息组合 |
-| [04-profile_info.db-联系人信息](./04-profile_info.db-联系人信息.md) | 好友列表、好友请求、分组、用户信息 |
-| [05-group_info.db-群聊信息](./05-group_info.db-群聊信息.md) | 群成员、群公告、群通知、精华消息、群详情 |
-| [06-其他数据库](./06-其他数据库.md) | emoji.db / collection.db / files_in_chat.db / rich_media.db / misc.db |
-| [参考文章](./参考文章.md) | 原始参考链接与致谢 |
+| [01-decryption-and-repair.md](./01-decryption-and-repair.md) | 各平台数据库密钥获取、SQLCipher 解密、数据库修复方法 |
+| [02-nt-msg-db.md](./02-nt-msg-db.md) | `group_msg_table`、`c2c_msg_table` 列定义、枚举值（chatType / msgType / subMsgType / sendType / @状态） |
+| [03-protobuf-message-format.md](./03-protobuf-message-format.md) | 消息内容 Protobuf 字段结构、elementType 枚举、常见消息组合 |
+| [04-profile-info-db.md](./04-profile-info-db.md) | 好友列表、好友请求、分组、用户信息 |
+| [05-group-info-db.md](./05-group-info-db.md) | 群成员、群公告、群通知、精华消息、群详情 |
+| [06-auxiliary-databases.md](./06-auxiliary-databases.md) | emoji.db / collection.db / files_in_chat.db / rich_media.db / misc.db |
+| [references.md](./references.md) | 原始参考链接与致谢 |
 
 ---
 

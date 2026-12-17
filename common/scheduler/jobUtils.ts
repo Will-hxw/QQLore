@@ -10,112 +10,9 @@ import { TaskHandlerTypes, TaskParamsMap } from "./@types/Tasks";
 const LOGGER = Logger.withTag("🕗 common/scheduler/jobUtils");
 
 /**
- * 等待指定任务名称的 Job 完成
- * 通过轮询 MongoDB 中的 Job 状态来判断任务是否完成
- *
- * @param taskName - 任务名称（TaskHandlerTypes 枚举值）
- * @param pollIntervalMs - 轮询间隔（毫秒）
- * @param timeoutMs - 超时时间（毫秒）
- * @returns Promise<boolean> - 任务成功完成返回 true，超时或失败返回 false
+ * 通过 Job ID 轮询等待任务完成
  */
-export async function waitForJobCompletionV1(
-    taskName: TaskHandlerTypes,
-    pollIntervalMs: number,
-    timeoutMs: number
-): Promise<boolean> {
-    const startTime = Date.now();
-
-    // 首先获取任务开始时的 lastFinishedAt 快照
-    const initialJobs = await agendaInstance.jobs({ name: taskName });
-    const initialJob = initialJobs[0];
-    const initialLastFinishedAt = initialJob?.attrs?.lastFinishedAt?.getTime() || 0;
-
-    LOGGER.info(`开始等待任务 [${taskName}] 完成，轮询间隔: ${pollIntervalMs}ms，超时时间: ${timeoutMs}ms`);
-
-    while (Date.now() - startTime < timeoutMs) {
-        await sleep(pollIntervalMs);
-
-        // 查询任务的最新状态
-        const jobs = await agendaInstance.jobs({ name: taskName });
-        const job = jobs[0];
-
-        if (!job) {
-            LOGGER.warning(`任务 [${taskName}] 不存在，继续等待...`);
-            continue;
-        }
-
-        const attrs = job.attrs;
-
-        // 检查任务是否失败
-        if (attrs.failedAt) {
-            const failedAtTime = attrs.failedAt.getTime();
-
-            // 如果 failedAt 在我们开始等待之后，说明本次执行失败了
-            if (failedAtTime > startTime) {
-                LOGGER.error(`任务 [${taskName}] 执行失败，失败原因: ${attrs.failReason}`);
-
-                return false;
-            }
-        }
-
-        // 检查任务是否完成（lastFinishedAt 更新了）
-        const currentLastFinishedAt = attrs.lastFinishedAt?.getTime() || 0;
-
-        if (currentLastFinishedAt > initialLastFinishedAt && currentLastFinishedAt > startTime) {
-            LOGGER.success(`任务 [${taskName}] 已完成，耗时: ${Math.round((Date.now() - startTime) / 1000)}s`);
-
-            return true;
-        }
-
-        // 检查任务是否正在运行
-        if (attrs.lockedAt && !attrs.lastFinishedAt) {
-            LOGGER.debug(`任务 [${taskName}] 正在运行中...`);
-        } else if (attrs.nextRunAt && attrs.nextRunAt.getTime() > Date.now()) {
-            LOGGER.debug(`任务 [${taskName}] 等待调度，下次运行时间: ${attrs.nextRunAt}`);
-        }
-    }
-
-    LOGGER.error(`任务 [${taskName}] 等待超时（${timeoutMs}ms）`);
-
-    return false;
-}
-
-// 修改后的 waitForJobCompletion
-export function waitForJobCompletionV2(
-    taskName: TaskHandlerTypes,
-    jobId: string, // 需要传入具体任务ID
-    timeoutMs: number = 30 * 60 * 1000
-): Promise<boolean> {
-    return new Promise(resolve => {
-        const timeout = setTimeout(() => {
-            agendaInstance.removeListener(`success:${taskName}`, onSuccess);
-            agendaInstance.removeListener(`fail:${taskName}`, onFail);
-            LOGGER.error(`任务 [${taskName}] (ID:${jobId}) 等待超时（${timeoutMs}ms）`);
-            resolve(false);
-        }, timeoutMs);
-
-        const onSuccess = (job: any) => {
-            if (job.attrs._id.toString() === jobId) {
-                clearTimeout(timeout);
-                LOGGER.success(`任务 [${taskName}] (ID:${jobId}) 已成功完成`);
-                resolve(true);
-            }
-        };
-
-        const onFail = (err: Error, job: any) => {
-            if (job?.attrs?._id.toString() === jobId) {
-                clearTimeout(timeout);
-                LOGGER.error(`任务 [${taskName}] (ID:${jobId}) 失败: ${err.message}`);
-                resolve(false);
-            }
-        };
-
-        agendaInstance.once(`success:${taskName}`, onSuccess);
-        agendaInstance.once(`fail:${taskName}`, onFail);
-    });
-}
-
-export async function waitForJobCompletionByIdV3(
+async function _waitForJobCompletionById(
     jobId: string,
     pollIntervalMs: number,
     timeoutMs: number
@@ -193,8 +90,7 @@ export async function scheduleAndWaitForJob<T extends TaskHandlerTypes>(
     const job = await agendaInstance.now(taskName, data);
 
     // 等待任务完成
-    // return waitForJobCompletionV2(taskName, job.attrs._id.toString(), timeoutMs);
-    return waitForJobCompletionByIdV3(job.attrs._id.toString(), pollIntervalMs, timeoutMs);
+    return _waitForJobCompletionById(job.attrs._id.toString(), pollIntervalMs, timeoutMs);
 }
 
 /**

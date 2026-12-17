@@ -42,14 +42,6 @@ export function registerEmailService(): void {
 }
 
 /**
- * 从 DI 容器获取 EmailService 实例
- * @returns EmailService 实例
- */
-export function getEmailService(): EmailService {
-    return container.resolve<EmailService>(COMMON_TOKENS.EmailService);
-}
-
-/**
  * 注册 AgcDbAccessService 实例到 DI 容器
  * @param instance 已初始化的 AgcDbAccessService 实例
  */
@@ -89,60 +81,16 @@ export function getImDbAccessService(): ImDbAccessService {
     return container.resolve<ImDbAccessService>(COMMON_TOKENS.ImDbAccessService);
 }
 
-/**
- * 从 DI 容器获取 ImDbFtsService 实例
- * @returns ImDbFtsService 实例
- */
-export function getImDbFtsService(): ImDbFtsService {
-    return container.resolve<ImDbFtsService>(COMMON_TOKENS.ImDbFtsService);
-}
-
-/**
- * 注册 InterestScoreDbAccessService 实例到 DI 容器
- * @param instance 已初始化的 InterestScoreDbAccessService 实例
- */
-export function registerInterestScoreDbAccessService(instance: InterestScoreDbAccessService): void {
+function registerInterestScoreDbAccessService(instance: InterestScoreDbAccessService): void {
     container.registerInstance(COMMON_TOKENS.InterestScoreDbAccessService, instance);
 }
 
-/**
- * 从 DI 容器获取 InterestScoreDbAccessService 实例
- * @returns InterestScoreDbAccessService 实例
- */
-export function getInterestScoreDbAccessService(): InterestScoreDbAccessService {
-    return container.resolve<InterestScoreDbAccessService>(COMMON_TOKENS.InterestScoreDbAccessService);
-}
-
-/**
- * 注册 ReportDbAccessService 实例到 DI 容器
- * @param instance 已初始化的 ReportDbAccessService 实例
- */
-export function registerReportDbAccessService(instance: ReportDbAccessService): void {
+function registerReportDbAccessService(instance: ReportDbAccessService): void {
     container.registerInstance(COMMON_TOKENS.ReportDbAccessService, instance);
 }
 
-/**
- * 从 DI 容器获取 ReportDbAccessService 实例
- * @returns ReportDbAccessService 实例
- */
-export function getReportDbAccessService(): ReportDbAccessService {
-    return container.resolve<ReportDbAccessService>(COMMON_TOKENS.ReportDbAccessService);
-}
-
-/**
- * 注册 AgentDbAccessService 实例到 DI 容器
- * @param instance 已初始化的 AgentDbAccessService 实例
- */
-export function registerAgentDbAccessService(instance: AgentDbAccessService): void {
+function registerAgentDbAccessService(instance: AgentDbAccessService): void {
     container.registerInstance(COMMON_TOKENS.AgentDbAccessService, instance);
-}
-
-/**
- * 从 DI 容器获取 AgentDbAccessService 实例
- * @returns AgentDbAccessService 实例
- */
-export function getAgentDbAccessService(): AgentDbAccessService {
-    return container.resolve<AgentDbAccessService>(COMMON_TOKENS.AgentDbAccessService);
 }
 
 /**
@@ -164,12 +112,3 @@ export function registerDbAccessServices(services: {
         registerAgentDbAccessService(services.agentDbAccessService);
     }
 }
-
-/**
- * 获取 tsyringe 容器实例
- */
-export function getContainer() {
-    return container;
-}
-
-export { container };

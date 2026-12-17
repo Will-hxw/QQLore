@@ -164,33 +164,6 @@ export class ReportDbAccessService extends Disposable {
     }
 
     /**
-     * 检查指定时间范围和类型的日报是否已存在
-     */
-    public async isReportExists(type: ReportType, timeStart: number, timeEnd: number): Promise<boolean> {
-        const result = await this.db.get<{ count: number }>(
-            `SELECT COUNT(*) as count FROM reports WHERE type = ? AND timeStart = ? AND timeEnd = ?`,
-            [type, timeStart, timeEnd]
-        );
-
-        return (result?.count ?? 0) > 0;
-    }
-
-    /**
-     * 更新日报的综述信息
-     */
-    public async updateReportSummary(
-        reportId: string,
-        summary: string,
-        summaryStatus: "success" | "failed",
-        model: string
-    ): Promise<void> {
-        await this.db.run(
-            `UPDATE reports SET summary = ?, summaryGeneratedAt = ?, summaryStatus = ?, model = ?, updatedAt = ? WHERE reportId = ?`,
-            [summary, Date.now(), summaryStatus, model, Date.now(), reportId]
-        );
-    }
-
-    /**
      * 删除日报
      */
     public async deleteReport(reportId: string): Promise<void> {

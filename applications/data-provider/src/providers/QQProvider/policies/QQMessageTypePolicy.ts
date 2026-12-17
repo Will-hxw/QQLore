@@ -1,6 +1,6 @@
 import { MsgType } from "../@types/mappers/MsgType";
 
-export const RETAINED_QQ_MSG_TYPES = [
+const RETAINED_QQ_MSG_TYPES = [
     MsgType.TEXT,
     MsgType.GROUP_FILE,
     MsgType.VOICE,

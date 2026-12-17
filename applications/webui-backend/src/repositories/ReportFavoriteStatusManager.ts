@@ -85,5 +85,3 @@ export class ReportFavoriteStatusManager {
         await this.store.dispose();
     }
 }
-
-export default ReportFavoriteStatusManager;

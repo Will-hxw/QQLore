@@ -557,7 +557,7 @@ QQLore/
 ├── common/                   # Shared contracts, TSyringe DI, tRPC definitions, Agenda utils, DB & config services
 ├── assets/                   # Platform-specific SQLite VFS plugins
 ├── docker/                   # Dockerfiles, Nginx config & Docker config templates
-├── docs/                     # Source-level technical whitepaper & QQNT database analysis docs
+├── docs/                     # Documentation hub, roadmap & QQNT database reference
 ├── scripts/                  # Monorepo dev runners, build tooling & CI checks
 ├── QQLore_config.example.json
 ├── docker-compose.yml
@@ -603,7 +603,7 @@ Contributions, architectural discussions, and pull requests are welcome! Please 
 4. Commit using [Conventional Commits](https://www.conventionalcommits.org/): `git commit -m "feat(scope): concise summary"`
 5. Push your branch and open a Pull Request.
 
-Explore the [Documentation Hub](./docs/README.md), [Public Roadmap](./docs/ROADMAP.md), [Changelog](./CHANGELOG.md), and [Technical Architecture & Dataflow Whitepaper (ZH)](./docs/QQLore核心技术架构与数据流.md) for deeper context on QQLore's data model, state machines, and upcoming milestones.
+Explore the [Documentation Hub](./docs/README.md), [Public Roadmap](./docs/ROADMAP.md), and [Changelog](./CHANGELOG.md) for package guides, QQNT database references, and upcoming milestones.
 
 ---
 

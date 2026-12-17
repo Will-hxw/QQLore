@@ -125,16 +125,6 @@ export class EmbeddingService {
     }
 
     /**
-     * 检查 Ollama 服务是否可用
-     * @returns boolean
-     */
-    async isAvailable(): Promise<boolean> {
-        const status = await this.getAvailability();
-
-        return status.ollamaReachable && status.modelInstalled;
-    }
-
-    /**
      * 检查 Ollama 服务和配置的 embedding 模型是否可用
      */
     async getAvailability(): Promise<EmbeddingAvailability> {

@@ -289,5 +289,3 @@ export class RagChatHistoryManager extends Disposable {
         return true;
     }
 }
-
-export default RagChatHistoryManager;

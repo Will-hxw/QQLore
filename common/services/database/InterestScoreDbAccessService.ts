@@ -41,16 +41,6 @@ export class InterestScoreDbAccessService extends Disposable {
         this.LOGGER.info("初始化完成！");
     }
 
-    public async storeInterestScoreResult(topicId: string, score: number, version: number = 1) {
-        await this.db.run(
-            `INSERT INTO interset_score_results (topicId, scoreV${version}) VALUES (?,?)
-            ON CONFLICT(topicId) DO UPDATE SET
-                scoreV${version} = excluded.scoreV${version}
-            `,
-            [topicId, score]
-        );
-    }
-
     /**
      * 批量存储兴趣评分结果。
      * @param results 评分结果列表
@@ -83,16 +73,6 @@ export class InterestScoreDbAccessService extends Disposable {
         }
     }
 
-    // 如果对应的topicid不存在 或者 topicid存在但是没有对应的分数，那么该项目对应的score为null
-    public async getInterestScoreResult(topicId: string, version: number = 1): Promise<number | null> {
-        const result = await this.db.get<{ score: number | null }>(
-            `SELECT scoreV${version} AS score FROM interset_score_results WHERE topicId = ?`,
-            [topicId]
-        );
-
-        return result?.score ?? null;
-    }
-
     /**
      * 批量读取多个 topicId 的兴趣分。
      * @param topicIds 待读取的 topicId
@@ -123,16 +103,6 @@ export class InterestScoreDbAccessService extends Disposable {
             topicId,
             score: scoreMap.get(topicId) ?? null
         }));
-    }
-
-    public async isInterestScoreResultExist(topicId: string, version: number = 1): Promise<boolean> {
-        // 返回结果类似 { 'EXISTS(SELECT 1 FROM interset_score_results WHERE topicId = ?)': 0 }
-        const result = await this.db.get(
-            `SELECT EXISTS(SELECT 1 FROM interset_score_results WHERE topicId = ? AND scoreV${version} IS NOT NULL)`,
-            [topicId]
-        );
-
-        return result[Object.keys(result)[0]] === 1;
     }
 
     /**

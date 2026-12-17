@@ -14,7 +14,7 @@ const TOP_K_MAX = 100;
  * 返回 null 表示空串/非法（调用方应保留中间态、不强行纠正），
  * 否则返回夹到 [TOP_K_MIN, TOP_K_MAX] 的整数。
  */
-export function parseTopKInput(raw: string): number | null {
+function parseTopKInput(raw: string): number | null {
     const parsed = parseInt(raw, 10);
 
     if (isNaN(parsed)) {

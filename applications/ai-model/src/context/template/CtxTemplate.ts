@@ -62,40 +62,6 @@ export class CtxTemplateNode {
     }
 
     /**
-     * 根据节点引用删除一个子节点
-     * @param node 要删除的子节点（必须是当前子节点列表中的同一个引用）
-     * @returns 是否删除成功
-     */
-    public removeChildNode(node: CtxTemplateNode): boolean {
-        const index = this._childNodes.indexOf(node);
-
-        if (index !== -1) {
-            this._childNodes.splice(index, 1);
-
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
-     * 根据标题删除第一个匹配的子节点（模糊匹配：完全相等）
-     * @param title 要删除的子节点的标题
-     * @returns 是否删除成功
-     */
-    public removeChildNodeByTitle(title: string): boolean {
-        const index = this._childNodes.findIndex(child => child.getTitle() === title);
-
-        if (index !== -1) {
-            this._childNodes.splice(index, 1);
-
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
      * 深度优先遍历整棵树（从当前节点开始）
      * 对每个访问到的节点执行回调函数，并传入当前深度（根节点深度为 1）
      * @param callback 回调函数，接收 (node, depth) 作为参数；若返回 false 则停止遍历
@@ -176,28 +142,5 @@ export class CtxTemplateNode {
             contentText: this._contentText,
             children: this._childNodes.map(child => child.serializeToObject())
         };
-    }
-
-    // ========== Getter 方法 ==========
-
-    /**
-     * 获取节点标题
-     */
-    public getTitle(): string {
-        return this._title;
-    }
-
-    /**
-     * 获取节点内容文本
-     */
-    public getContentText(): string {
-        return this._contentText;
-    }
-
-    /**
-     * 获取子节点列表（返回副本，防止外部直接修改内部结构）
-     */
-    public getChildNodes(): CtxTemplateNode[] {
-        return [...this._childNodes];
     }
 }

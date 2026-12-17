@@ -6,9 +6,8 @@ Welcome to the technical documentation for **QQLore** — an open-source, local-
 
 | Document | Language | Description |
 | --- | --- | --- |
-| [Project Overview & Quick Start](../README.md) | English | Architecture summary, four-stage hybrid retrieval, corrective LangGraph agent, setup, Docker, and API reference |
+| [Project Overview & Quick Start](../README.md) | English | Architecture vision, four-stage hybrid retrieval, corrective LangGraph agent, setup, Docker, and API reference |
 | [中文主页文档](../README_zh.md) | 简体中文 | Full Chinese counterpart of the root README |
-| [Technical Architecture & Dataflow Whitepaper](./QQLore核心技术架构与数据流.md) | 简体中文 | Source-level deep dive covering the `Message -> Event -> Topic` data model, session splitters, vector indexing, `scoreV1` interest math, periodic reports, RAG, LangGraph state machines, and exact implementation boundaries |
 | [Public Roadmap](./ROADMAP.md) | English | Planned milestones across retrieval evaluation, storage adapters, IM connectors, and visualization |
 | [Changelog](../CHANGELOG.md) | English | Versioned release history following Keep a Changelog |
 
@@ -33,13 +32,14 @@ QQLore is organized as an isolated `pnpm` TypeScript monorepo. Each package main
 
 Community-verified reverse-engineering specifications for QQNT (`QQ 9.x+`) local SQLite/SQLCipher databases and Protobuf message formats (in Chinese):
 
-- [QQNT Database Analysis Overview](./数据库分析文档/README.md)
-- [01 — Database Decryption & Repair](./数据库分析文档/01-数据库解密与修复.md)
-- [02 — `nt_msg.db` Core Messaging Schema](./数据库分析文档/02-nt_msg.db-核心聊天数据库.md)
-- [03 — Protobuf Message Element Formats](./数据库分析文档/03-Protobuf消息格式.md)
-- [04 — `profile_info.db` Contacts Schema](./数据库分析文档/04-profile_info.db-联系人信息.md)
-- [05 — `group_info.db` Group Metadata Schema](./数据库分析文档/05-group_info.db-群聊信息.md)
-- [06 — Auxiliary Databases (`files_in_chat.db`, `rich_media.db`, etc.)](./数据库分析文档/06-其他数据库.md)
+- [QQNT Database Analysis Overview](./qqnt-database/README.md)
+- [01 — Database Decryption & Repair](./qqnt-database/01-decryption-and-repair.md)
+- [02 — `nt_msg.db` Core Messaging Schema](./qqnt-database/02-nt-msg-db.md)
+- [03 — Protobuf Message Element Formats](./qqnt-database/03-protobuf-message-format.md)
+- [04 — `profile_info.db` Contacts Schema](./qqnt-database/04-profile-info-db.md)
+- [05 — `group_info.db` Group Metadata Schema](./qqnt-database/05-group-info-db.md)
+- [06 — Auxiliary Databases (`files_in_chat.db`, `rich_media.db`, etc.)](./qqnt-database/06-auxiliary-databases.md)
+- [References & Acknowledgments](./qqnt-database/references.md)
 
 ## Governance & Community
 

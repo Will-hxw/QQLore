@@ -33,7 +33,7 @@ function getWsRetryDelayMs(attemptIndex: number): number {
     return Math.min(1000 * 2 ** attemptIndex, MAX_WS_RETRY_DELAY_MS);
 }
 
-export function getAgentTrpcClient() {
+function getAgentTrpcClient() {
     if (_client) {
         return _client;
     }

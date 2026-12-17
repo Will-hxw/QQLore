@@ -54,5 +54,3 @@ export class ReportReadStatusManager {
         await this.store.dispose();
     }
 }
-
-export default ReportReadStatusManager;

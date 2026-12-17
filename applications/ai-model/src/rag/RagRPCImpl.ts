@@ -18,7 +18,6 @@ import {
     SendReportEmailOutput
 } from "@root/common/rpc/ai-model/index";
 import { AgcDbAccessService } from "@root/common/services/database/AgcDbAccessService";
-import { ImDbAccessService } from "@root/common/services/database/ImDbAccessService";
 import { ReportDbAccessService } from "@root/common/services/database/ReportDbAccessService";
 import Logger from "@root/common/util/Logger";
 import { agendaInstance } from "@root/common/scheduler/agenda";
@@ -57,7 +56,6 @@ export class RagRPCImpl implements RAGRPCImplementation {
         @inject(COMMON_TOKENS.ConfigManagerService) private configManagerService: ConfigManagerService,
         @inject(AI_MODEL_TOKENS.VectorDBManagerService) private vectorDB: VectorDBManagerService,
         @inject(COMMON_TOKENS.AgcDbAccessService) private agcDB: AgcDbAccessService,
-        @inject(COMMON_TOKENS.ImDbAccessService) private imDB: ImDbAccessService,
         @inject(COMMON_TOKENS.ReportDbAccessService) private reportDB: ReportDbAccessService,
         @inject(AI_MODEL_TOKENS.TextGeneratorService) private TextGeneratorService: TextGeneratorService,
         @inject(AI_MODEL_TOKENS.RAGCtxBuilder) private ragCtxBuilder: RAGCtxBuilder,

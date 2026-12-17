@@ -50,20 +50,6 @@ export class AgentToolCatalog {
         return Array.from(this.toolDefinitions.keys());
     }
 
-    public getAllToolDefinitions(): ToolDefinition[] {
-        return this.getAllToolNames().map(name => this.toolDefinitions.get(name)!);
-    }
-
-    public getToolDefinition(toolName: AgentToolName): ToolDefinition {
-        const def = this.toolDefinitions.get(toolName);
-
-        if (!def) {
-            throw new Error(`未找到工具定义: ${toolName}`);
-        }
-
-        return def;
-    }
-
     public isToolEnabled(toolName: string, enabledTools: string[] | undefined): toolName is AgentToolName {
         if (!enabledTools || enabledTools.length === 0) {
             return false;

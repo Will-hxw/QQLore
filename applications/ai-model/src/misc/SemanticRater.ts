@@ -115,22 +115,6 @@ export class SemanticRater {
     }
 
     /**
-     * 获取文本的 embedding
-     * @param text 文本
-     * @param isKeywordQuery 是否关键词查询
-     * @returns embedding
-     */
-    private async getEmbedding(text: string, isKeywordQuery: boolean): Promise<Float32Array> {
-        const vectors = await this.getEmbeddingBatch([{ text, isKeywordQuery }]);
-
-        return vectors[0];
-    }
-
-    public clearCache(): void {
-        this.vectorCache.clear();
-    }
-
-    /**
      * 对多个话题进行批量打分
      * @param userInterests 用户兴趣关键词列表，每个包含 keyword 和 liked 标志
      * @param topics 话题详情文本数组
@@ -286,21 +270,6 @@ export class SemanticRater {
             topSimilarities[i - 1] = topSimilarities[i];
             topSimilarities[i] = previous;
         }
-    }
-
-    /**
-     * 对单个话题进行打分
-     * @param userInterests 用户兴趣关键词列表，每个包含 keyword 和 liked 标志
-     * @param topicDetail 话题详情文本
-     * @returns 打分值，范围 [-1, 1]
-     *   - 正向关键词（liked: true）：取与话题相似度最高的若干关键词平均值
-     *   - 负向关键词（liked: false）：取与话题相似度最高的若干关键词平均值
-     *   - 最终得分 = top_k_avg_sim(正向) - top_k_avg_sim(负向)
-     */
-    public async scoreTopic(userInterests: UserInterest[], topicDetail: string): Promise<number> {
-        const scores = await this.scoreTopics(userInterests, [topicDetail]);
-
-        return scores[0];
     }
 
     private cosineSimilarity(a: Float32Array, b: Float32Array): number {

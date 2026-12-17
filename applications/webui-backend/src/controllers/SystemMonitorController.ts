@@ -13,10 +13,4 @@ export class SystemMonitorController {
 
         res.json({ success: true, data: stats });
     };
-
-    public getStatsHistory = async (req: Request, res: Response): Promise<void> => {
-        const history = this.systemMonitorService.getStatsHistory();
-
-        res.json({ success: true, data: history });
-    };
 }

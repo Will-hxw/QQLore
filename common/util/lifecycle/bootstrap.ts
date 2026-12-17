@@ -153,21 +153,6 @@ export async function bootstrapAll(options: BootstrapAllOptions = {}): Promise<B
     return result;
 }
 
-/**
- * 获取所有已注册的 Bootstrap 类（主要用于测试和调试）
- */
-export function getRegisteredBootstrapClasses(): readonly BootstrappableConstructor[] {
-    return [...bootstrappableClasses];
-}
-
-/**
- * 清除所有已注册的 Bootstrap 类（主要用于测试）
- */
-export function clearRegisteredBootstrapClasses(): void {
-    bootstrappableClasses.length = 0;
-    LOGGER.debug("已清除所有注册的 Bootstrap 类");
-}
-
 export type { IBootstrappable, BootstrapAllOptions, BootstrapResult };
 
 // 使用示例

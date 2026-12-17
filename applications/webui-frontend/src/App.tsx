@@ -1,5 +1,4 @@
 import { lazy, Suspense } from "react";
-
 import { Spinner } from "@heroui/react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
@@ -35,8 +34,6 @@ function App() {
                 <Route element={<AiChatPage />} path="/ai-chat" />
                 <Route element={<Navigate replace to="/ai-chat" />} path="/rag" />
                 <Route element={<ConfigPage />} path="/config" />
-                <Route element={<Navigate replace to="/latest-topics" />} path="/system-monitor" />
-                <Route element={<Navigate replace to="/latest-topics" />} path="/system-monitor/logs" />
             </Routes>
         </Suspense>
     );

@@ -94,16 +94,6 @@ class EmailService extends Disposable {
     }
 
     /**
-     * 检查邮件服务是否已启用
-     * @returns 是否启用
-     */
-    public async isEnabled(): Promise<boolean> {
-        const config = await this.configManagerService.getCurrentConfig();
-
-        return config.email.enabled;
-    }
-
-    /**
      * 发送邮件（通用接口）
      * 发件人、收件人、重试次数从配置文件读取
      * @param options 发送邮件的选项（主题和内容）

@@ -41,4 +41,4 @@ npx tsc --noEmit
 ## Architecture Notes
 
 - Depends on `common/` for shared database access, configuration, and Agenda job definitions via `TSyringe`.
-- See the root [README](../../README.md) and [Technical Whitepaper](../../docs/QQLore核心技术架构与数据流.md) for mathematical definitions of both splitters.
+- See the root [README](../../README.md) and [Documentation Hub](../../docs/README.md) for full system context.

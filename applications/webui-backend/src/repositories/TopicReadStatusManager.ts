@@ -65,5 +65,3 @@ export class TopicReadStatusManager {
         await this.store.dispose();
     }
 }
-
-export default TopicReadStatusManager;

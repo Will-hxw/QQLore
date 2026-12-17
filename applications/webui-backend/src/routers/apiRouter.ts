@@ -19,7 +19,6 @@ import { RagChatHistoryController } from "../controllers/RagChatHistoryControlle
 import { ReportController } from "../controllers/ReportController";
 import { SystemMonitorController } from "../controllers/SystemMonitorController";
 import { AgentController } from "../controllers/AgentController";
-import { LogsController } from "../controllers/LogsController";
 import { SetupStatusController } from "../controllers/SetupStatusController";
 
 export const setupApiRoutes = (app: Express): void => {
@@ -37,7 +36,6 @@ export const setupApiRoutes = (app: Express): void => {
     const reportController = container.resolve<ReportController>(TOKENS.ReportController);
     const systemMonitorController = container.resolve<SystemMonitorController>(TOKENS.SystemMonitorController);
     const agentController = container.resolve<AgentController>(TOKENS.AgentController);
-    const logsController = container.resolve<LogsController>(TOKENS.LogsController);
     const setupStatusController = container.resolve<SetupStatusController>(TOKENS.SetupStatusController);
 
     // ==================== 群组 ====================
@@ -308,17 +306,6 @@ export const setupApiRoutes = (app: Express): void => {
     app.get(
         "/api/system/monitor/latest",
         asyncHandler((req, res) => systemMonitorController.getLatestStats(req, res))
-    );
-
-    // ==================== 日志 ====================
-    app.post(
-        "/api/logs/query",
-        asyncHandler((req, res) => logsController.queryLogs(req, res))
-    );
-
-    app.get(
-        "/api/system/monitor/history",
-        asyncHandler((req, res) => systemMonitorController.getStatsHistory(req, res))
     );
 
     // ==================== Agent ====================

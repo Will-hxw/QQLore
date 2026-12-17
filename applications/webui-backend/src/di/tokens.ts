@@ -3,9 +3,6 @@
  */
 import { COMMON_TOKENS } from "@root/common/di/tokens";
 
-// 导出共享 Token
-export { COMMON_TOKENS };
-
 export const TOKENS = {
     // 引用共享的 ConfigManagerService Token
     ConfigManagerService: COMMON_TOKENS.ConfigManagerService,
@@ -42,7 +39,6 @@ export const TOKENS = {
     ReportService: Symbol.for("ReportService"),
     SystemMonitorService: Symbol.for("SystemMonitorService"),
     AgentService: Symbol.for("AgentService"),
-    LogsService: Symbol.for("LogsService"),
     SetupStatusService: Symbol.for("SetupStatusService"),
     DigestCoverageDiagnosisService: Symbol.for("DigestCoverageDiagnosisService"),
     MediaProcessingDiagnosisService: Symbol.for("MediaProcessingDiagnosisService"),
@@ -63,6 +59,5 @@ export const TOKENS = {
     ReportController: Symbol.for("ReportController"),
     SystemMonitorController: Symbol.for("SystemMonitorController"),
     AgentController: Symbol.for("AgentController"),
-    LogsController: Symbol.for("LogsController"),
     SetupStatusController: Symbol.for("SetupStatusController")
 } as const;
