@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./applications/webui-frontend/public/logo.webp" width="112" alt="QQLore Logo" />
+<img src="./applications/webui-frontend/public/logo.webp" width="132" alt="QQLore Logo" />
 
 <h1>QQLore</h1>
 
